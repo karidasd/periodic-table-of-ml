@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Periodic Table of Machine Learning & MLOps</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brandDark: '#070d18',
+            brandCard: '#0f172a',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body class="min-h-screen text-slate-100 flex flex-col antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
+    <div class="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Logo & Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 via-indigo-500 to-purple-600 flex items-center justify-center font-extrabold text-white text-lg shadow-lg shadow-sky-500/20">
+          ML
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2">
+            The Periodic Table of ML &amp; MLOps
+            <span class="text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">v2.0 Reference</span>
+          </h1>
+          <p class="text-xs text-slate-400">Interactive Encyclopedia of Modern Machine Learning, Deep Learning &amp; AI Infrastructure</p>
+        </div>
+      </div>
+
+      <!-- Search & Tools -->
+      <div class="flex items-center gap-3 flex-1 max-w-md">
+        <div class="relative w-full">
+          <input 
+            type="text" 
+            id="search-input" 
+            placeholder="Search by symbol, name, algorithm (e.g. Py, DuckDB, SHAP, RAG)..." 
+            class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition shadow-inner"
+          >
+          <span class="absolute right-3 top-2.5 text-xs text-slate-500">⌘K</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2.5">
+        <button id="random-element-btn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition border border-slate-700">
+          <span>🎲</span> Random Element
+        </button>
+        <button id="start-quiz-btn" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-lg shadow-emerald-600/20">
+          <span>🎓</span> Take Quiz
+        </button>
+        <a href="https://github.com/karidasd/periodic-table-of-ml" target="_blank" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition border border-slate-800">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <main class="flex-1 max-w-[1720px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Category Filter Bar -->
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3 bg-slate-900/60 p-3 rounded-2xl border border-slate-800">
+      <div id="category-legend" class="flex flex-wrap items-center gap-2">
+        <!-- Rendered via JavaScript -->
+      </div>
+      <div id="visible-counter" class="text-xs font-mono text-slate-400 font-semibold px-2">
+        Loading elements...
+      </div>
+    </div>
+
+    <!-- PERIODIC TABLE CONTAINER (SCROLLABLE ON SMALL SCREENS) -->
+    <div class="overflow-x-auto pb-6">
+      
+      <!-- Main Grid (Periods 1 - 7, Groups 1 - 18) -->
+      <div id="periodic-grid" class="periodic-table-grid mb-8">
+        <!-- Elements injected by JavaScript -->
+      </div>
+
+      <!-- SEPARATOR: LANTHANIDES & ACTINIDES -->
+      <div class="mt-8 pt-6 border-t border-slate-800/80">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="h-px bg-gradient-to-r from-amber-500 to-transparent flex-1"></div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Foundation Series: Generative AI &amp; MLOps Infrastructure</span>
+          <div class="h-px bg-gradient-to-l from-orange-500 to-transparent flex-1"></div>
+        </div>
+
+        <!-- Row: Lanthanides (LLMs & Generative AI) -->
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-36 text-right shrink-0">
+            <span class="text-xs font-bold text-amber-400">LLM Series (57-66)</span>
+            <div class="text-[10px] text-slate-400">Generative AI</div>
+          </div>
+          <div id="lanthanides-grid" class="grid grid-cols-10 gap-2 flex-1 max-w-[800px]">
+            <!-- Injected by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Row: Actinides (MLOps & Serving Infrastructure) -->
+        <div class="flex items-center gap-4">
+          <div class="w-36 text-right shrink-0">
+            <span class="text-xs font-bold text-orange-400">MLOps Series (89-98)</span>
+            <div class="text-[10px] text-slate-400">Infrastructure</div>
+          </div>
+          <div id="actinides-grid" class="grid grid-cols-10 gap-2 flex-1 max-w-[800px]">
+            <!-- Injected by JavaScript -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ELEMENT DETAILS MODAL / DRAWER -->
+  <div id="element-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="glass-panel max-w-2xl w-full max-h-[90vh] overflow-y-auto rounded-2xl p-6 shadow-2xl border border-slate-700/80" id="modal-content">
+      <!-- Injected by JavaScript -->
+    </div>
+  </div>
+
+  <!-- QUIZ FLASHCARD MODAL -->
+  <div id="quiz-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="glass-panel max-w-xl w-full rounded-2xl p-6 shadow-2xl border border-slate-700/80 relative">
+      <button id="close-quiz-btn" class="absolute right-4 top-4 text-slate-400 hover:text-white p-2">✕</button>
+      <div id="quiz-content">
+        <!-- Injected by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="glass-panel border-t border-slate-800/80 py-6 mt-auto">
+    <div class="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div>
+        <span class="font-bold text-slate-200">The Periodic Table of Machine Learning &amp; MLOps</span> • Crafted for university courses, data engineers, and AI researchers.
+      </div>
+      <div class="flex items-center gap-4">
+        <span>Total Elements: <strong id="total-elements-count" class="text-sky-400 font-mono">54</strong></span>
+        <span>•</span>
+        <a href="https://github.com/karidasd/applied-ds-ml-curriculum" class="hover:text-white transition">Companion: Applied DS/ML Curriculum ↗</a>
+        <span>•</span>
+        <span>MIT License</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="src/js/app.js"></script>
+</body>
+</html>
