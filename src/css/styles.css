@@ -1,9 +1,27 @@
 :root {
   --bg-primary: #070d18;
-  --bg-card: rgba(15, 23, 42, 0.78);
+  --bg-card: rgba(15, 23, 42, 0.88);
+  --bg-panel: rgba(15, 23, 42, 0.78);
   --border-color: rgba(51, 65, 85, 0.65);
   --text-main: #f8fafc;
+  --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
+  --code-bg: #020617;
+}
+
+/* Projector-Friendly Light Mode */
+body.light-mode {
+  --bg-primary: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-panel: rgba(255, 255, 255, 0.92);
+  --border-color: rgba(148, 163, 184, 0.55);
+  --text-main: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --code-bg: #0f172a;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.12) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.10) 0px, transparent 50%);
 }
 
 body {
@@ -16,14 +34,51 @@ body {
     radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.10) 0px, transparent 50%),
     radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
   background-attachment: fixed;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* Glassmorphism backdrop */
 .glass-panel {
-  background: rgba(15, 23, 42, 0.78);
+  background: var(--bg-panel);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(51, 65, 85, 0.7);
+  border: 1px solid var(--border-color);
+}
+
+/* Light mode text & panel overrides */
+body.light-mode .text-white { color: #0f172a !important; }
+body.light-mode .text-slate-100 { color: #0f172a !important; }
+body.light-mode .text-slate-200 { color: #1e293b !important; }
+body.light-mode .text-slate-300 { color: #334155 !important; }
+body.light-mode .text-slate-400 { color: #475569 !important; }
+body.light-mode .bg-slate-900\/90,
+body.light-mode .bg-slate-900\/80,
+body.light-mode .bg-slate-900\/60,
+body.light-mode .bg-slate-900\/50,
+body.light-mode .bg-slate-900 {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: #cbd5e1 !important;
+}
+body.light-mode .bg-slate-800,
+body.light-mode .bg-slate-800\/60 {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+body.light-mode .bg-emerald-600,
+body.light-mode .bg-sky-600 {
+  color: #ffffff !important;
+}
+body.light-mode .bg-emerald-600 span,
+body.light-mode .bg-sky-600 span {
+  color: #ffffff !important;
+}
+body.light-mode pre {
+  background-color: #0f172a !important;
+  color: #34d399 !important;
+}
+body.light-mode .tile-name {
+  color: #1e293b;
 }
 
 /* Group Numbers Header */
@@ -47,7 +102,7 @@ body {
   position: relative;
   aspect-ratio: 1 / 1.08;
   border-radius: 9px;
-  background: rgba(15, 23, 42, 0.88);
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
   padding: 6px 5px;
   display: flex;
@@ -61,7 +116,7 @@ body {
 .element-tile:hover {
   transform: translateY(-4px) scale(1.06);
   z-index: 25;
-  box-shadow: 0 12px 28px -5px rgba(0, 0, 0, 0.65), 0 0 18px -2px var(--glow-color, rgba(56, 189, 248, 0.55));
+  box-shadow: 0 12px 28px -5px rgba(0, 0, 0, 0.45), 0 0 18px -2px var(--glow-color, rgba(56, 189, 248, 0.55));
   border-color: var(--active-color, #38bdf8);
 }
 
@@ -83,13 +138,13 @@ body {
   box-shadow: 0 0 18px var(--glow-color, rgba(56, 189, 248, 0.6));
 }
 
-/* Molecule Pulse Animation */
+/* Molecule / Roadmap Pulse Animation */
 @keyframes moleculePulse {
   0%, 100% {
-    box-shadow: 0 0 12px var(--glow-color, rgba(16, 185, 129, 0.5));
+    box-shadow: 0 0 10px var(--glow-color, rgba(16, 185, 129, 0.45));
   }
   50% {
-    box-shadow: 0 0 24px var(--active-color, #10b981), inset 0 0 10px var(--glow-color, rgba(16, 185, 129, 0.3));
+    box-shadow: 0 0 22px var(--active-color, #10b981), inset 0 0 8px var(--glow-color, rgba(16, 185, 129, 0.25));
   }
 }
 
@@ -104,26 +159,46 @@ body {
 .element-tile.stack-selected {
   border-width: 2px;
   border-color: #10b981 !important;
-  background: rgba(6, 78, 59, 0.45);
   box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);
 }
 
-.stack-badge {
+.stack-badge, .roadmap-step-badge {
   position: absolute;
-  top: -6px;
-  right: -6px;
-  width: 18px;
-  height: 18px;
+  top: -7px;
+  right: -7px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
   border-radius: 9999px;
-  background: #10b981;
-  color: #022c22;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
   z-index: 30;
+}
+
+.stack-badge {
+  background: #10b981;
+  color: #022c22;
+}
+
+.roadmap-step-badge {
+  background: #f59e0b;
+  color: #0f172a;
+}
+
+/* Mastered Dot */
+.mastered-dot {
+  position: absolute;
+  bottom: 3px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #10b981;
+  box-shadow: 0 0 6px #10b981;
 }
 
 /* Tile Internal Typography */
@@ -133,7 +208,7 @@ body {
   align-items: baseline;
   font-size: 10px;
   font-weight: 600;
-  color: #94a3b8;
+  color: var(--text-muted);
   line-height: 1;
 }
 
@@ -153,19 +228,19 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #cbd5e1;
+  color: var(--text-secondary);
 }
 
-/* Category & Molecule Filter Chips */
-.category-chip, .molecule-chip {
+/* Category, Molecule & Roadmap Filter Chips */
+.category-chip, .molecule-chip, .roadmap-chip {
   transition: all 0.18s ease;
   border: 1px solid rgba(51, 65, 85, 0.7);
 }
-.category-chip:hover, .molecule-chip:hover {
+.category-chip:hover, .molecule-chip:hover, .roadmap-chip:hover {
   transform: translateY(-1px);
   border-color: rgba(148, 163, 184, 0.6);
 }
-.category-chip.active, .molecule-chip.active {
+.category-chip.active, .molecule-chip.active, .roadmap-chip.active {
   border-color: currentColor;
   box-shadow: 0 0 14px -2px currentColor;
 }
@@ -182,12 +257,9 @@ body {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b1120;
+  background: var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
   background: #475569;
+  border-radius: 4px;
 }

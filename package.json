@@ -1,9 +1,11 @@
 {
   "name": "periodic-table-of-ml",
-  "version": "2.0.0",
-  "description": "The Periodic Table of Machine Learning & MLOps — An interactive reference guide and educational encyclopedia.",
+  "version": "3.0.0",
+  "type": "module",
+  "description": "The Periodic Table of Machine Learning & MLOps — Interactive encyclopedia, career roadmaps, project scaffolder, and comparison lab.",
   "scripts": {
-    "start": "npx serve ."
+    "start": "npx serve .",
+    "test": "node scripts/validate.mjs"
   },
   "keywords": [
     "machine-learning",
