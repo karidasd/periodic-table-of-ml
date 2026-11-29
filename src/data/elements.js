@@ -12,8 +12,10 @@ export const ELEMENTS = [
     year: 1991,
     creator: "Guido van Rossum",
     latency: "Interpreted (~1-10ms)",
-    tagline: "The lingua franca of Machine Learning and Data Science.",
-    description: "The universal programming language powering 95%+ of modern AI research, deep learning frameworks, and production MLOps pipelines.",
+    difficulty: "Beginner",
+    pipPackage: "# python>=3.10",
+    tagline: "The universal lingua franca of Machine Learning and Data Science.",
+    description: "The primary programming language powering 95%+ of modern AI research, deep learning frameworks, data engineering, and production MLOps pipelines.",
     whenToUse: [
       "Core language for prototyping, training, and orchestrating ML pipelines.",
       "Accessing the world's largest open-source data science ecosystem."
@@ -22,7 +24,7 @@ export const ELEMENTS = [
       "Ultra-low latency microsecond embedded device kernels (use C++/Rust instead).",
       "Massive raw CPU parallel loops without NumPy/C vectorization."
     ],
-    codeSnippet: `import sys\nprint(f"Python {sys.version.split()[0]} online.")`,
+    codeSnippet: `import sys\nprint(f"Python {sys.version.split()[0]} ready for ML.")`,
     synergies: ["Pandas", "Scikit-Learn", "PyTorch", "FastAPI"],
     docsUrl: "https://www.python.org"
   },
@@ -36,7 +38,9 @@ export const ELEMENTS = [
     year: 2017,
     creator: "Scott Lundberg",
     latency: "O(TLD^2) via TreeSHAP",
-    tagline: "Game theoretic approach to explain the output of any machine learning model.",
+    difficulty: "Intermediate",
+    pipPackage: "shap>=0.44.0",
+    tagline: "Game-theoretic approach to explain the output of any machine learning model.",
     description: "Connects optimal credit allocation with local explanations using classic Shapley values from cooperative game theory.",
     whenToUse: [
       "Explaining black-box model predictions to regulators and business stakeholders.",
@@ -63,10 +67,12 @@ export const ELEMENTS = [
     year: 2008,
     creator: "Wes McKinney",
     latency: "In-Memory DataFrame",
-    tagline: "The de-facto standard for data manipulation and analysis.",
-    description: "Provides fast, flexible, and expressive data structures designed to make working with relational or labeled data easy and intuitive.",
+    difficulty: "Beginner",
+    pipPackage: "pandas>=2.1.0",
+    tagline: "The de-facto standard for tabular data manipulation and analysis.",
+    description: "Provides fast, flexible, and expressive DataFrame structures designed to make working with relational or labeled data intuitive.",
     whenToUse: [
-      "Interactive data exploration, cleaning, and feature engineering under 1-5 GB.",
+      "Interactive data exploration, cleaning, and feature engineering under 1–5 GB.",
       "Rapid prototyping with ubiquitous ecosystem library compatibility."
     ],
     whenNotToUse: [
@@ -74,7 +80,7 @@ export const ELEMENTS = [
       "Multi-threaded parallel analytics on modern multi-core machines."
     ],
     codeSnippet: `import pandas as pd\ndf = pd.read_csv("telemetry.csv")\nchurn_rate = df.groupby("contract")["churn"].mean()\nprint(churn_rate)`,
-    synergies: ["NumPy", "Scikit-Learn", "Matplotlib"],
+    synergies: ["NumPy", "Scikit-Learn", "DuckDB"],
     docsUrl: "https://pandas.pydata.org"
   },
   {
@@ -87,8 +93,10 @@ export const ELEMENTS = [
     year: 2007,
     creator: "David Cournapeau / Inria",
     latency: "CPU Vectorized (ms)",
-    tagline: "Simple and efficient tools for predictive data analysis.",
-    description: "The gold standard Python library for classical machine learning, feature transformers, pipelines, and model evaluation metrics.",
+    difficulty: "Beginner",
+    pipPackage: "scikit-learn>=1.4.0",
+    tagline: "Simple, unified, and efficient tools for predictive data analysis.",
+    description: "The gold standard Python library for classical machine learning, custom feature transformers, leak-free pipelines, calibration, and model evaluation.",
     whenToUse: [
       "Tabular classification, regression, clustering, and dimensionality reduction.",
       "Building reproducible, leak-free preprocessing pipelines via ColumnTransformer."
@@ -97,8 +105,8 @@ export const ELEMENTS = [
       "Massive unstructured image, video, or audio tasks (use PyTorch).",
       "Native distributed GPU cluster training across hundreds of nodes."
     ],
-    codeSnippet: `from sklearn.pipeline import Pipeline\nfrom sklearn.ensemble import RandomForestClassifier\n\npipe = Pipeline([('clf', RandomForestClassifier())])\npipe.fit(X_train, y_train)`,
-    synergies: ["Pandas", "NumPy", "SHAP"],
+    codeSnippet: `from sklearn.pipeline import Pipeline\nfrom sklearn.ensemble import RandomForestClassifier\n\npipe = Pipeline([('clf', RandomForestClassifier(random_state=42))])\npipe.fit(X_train, y_train)`,
+    synergies: ["Pandas", "NumPy", "SHAP", "LightGBM"],
     docsUrl: "https://scikit-learn.org"
   },
   {
@@ -111,18 +119,120 @@ export const ELEMENTS = [
     year: 2006,
     creator: "Travis Oliphant",
     latency: "C/SIMD vector speed",
-    tagline: "The fundamental package for scientific computing with Python.",
+    difficulty: "Beginner",
+    pipPackage: "numpy>=1.26.0",
+    tagline: "The fundamental package for scientific array computing with Python.",
     description: "Provides powerful N-dimensional array objects, broadcasting functions, and linear algebra tools at C-native speeds.",
     whenToUse: [
       "High-performance vectorized mathematical operations and matrix manipulations.",
       "Low-level mathematical foundations underlying all tensor frameworks."
     ],
     whenNotToUse: [
-      "Automatic differentiation and GPU accelerated deep learning (use PyTorch/JAX)."
+      "Automatic differentiation and GPU accelerated deep learning (use PyTorch or JAX)."
     ],
-    codeSnippet: `import numpy as np\narr = np.array([1, 2, 3, 4])\nnormalized = (arr - np.mean(arr)) / np.std(arr)`,
+    codeSnippet: `import numpy as np\narr = np.array([1.0, 2.0, 3.0, 4.0])\nnormalized = (arr - np.mean(arr)) / np.std(arr)`,
     synergies: ["SciPy", "Pandas", "Scikit-Learn"],
     docsUrl: "https://numpy.org"
+  },
+  {
+    atomicNumber: 6,
+    symbol: "Dt",
+    name: "dbt",
+    category: "data-foundation",
+    group: 14,
+    period: 2,
+    year: 2016,
+    creator: "dbt Labs",
+    latency: "Warehouse SQL ELT",
+    difficulty: "Intermediate",
+    pipPackage: "dbt-core>=1.7.0",
+    tagline: "Transform data in your warehouse with software engineering best practices.",
+    description: "Enables analytics engineers to write modular SQL transformations with version control, automated data tests, and lineage graphs.",
+    whenToUse: [
+      "Building clean, tested, documented feature tables inside data warehouses.",
+      "Enforcing data lineage and schema tests before ML model ingestion."
+    ],
+    whenNotToUse: [
+      "Real-time sub-second streaming inference transformations."
+    ],
+    codeSnippet: `-- models/marts/customer_features.sql\nSELECT customer_id, AVG(monthly_charges) AS avg_spend\nFROM {{ ref('stg_subscriptions') }}\nGROUP BY 1`,
+    synergies: ["DuckDB", "Airflow", "Great Expectations"],
+    docsUrl: "https://www.getdbt.com"
+  },
+  {
+    atomicNumber: 7,
+    symbol: "Af",
+    name: "Airflow",
+    category: "mlops-infra",
+    group: 15,
+    period: 2,
+    year: 2014,
+    creator: "Maxime Beauchemin / Apache",
+    latency: "Scheduled Batch DAGs",
+    difficulty: "Intermediate",
+    pipPackage: "apache-airflow>=2.8.0",
+    tagline: "Programmatically author, schedule, and monitor complex data & ML workflows.",
+    description: "Industry-standard workflow orchestrator representing ETL and batch model retraining pipelines as Python Directed Acyclic Graphs (DAGs).",
+    whenToUse: [
+      "Scheduling nightly feature engineering, batch scoring, and automated model retraining.",
+      "Managing retries, SLA alerts, and backfills across complex dependencies."
+    ],
+    whenNotToUse: [
+      "Low-latency event-driven real-time streaming (use Kafka)."
+    ],
+    codeSnippet: `from airflow.decorators import dag, task\n@dag(schedule="@daily")\ndef churn_retrain_pipeline():\n    @task\n    def train(): return "model_v2"`,
+    synergies: ["dbt", "Spark", "MLflow", "Docker"],
+    docsUrl: "https://airflow.apache.org"
+  },
+  {
+    atomicNumber: 8,
+    symbol: "Ka",
+    name: "Kafka",
+    category: "data-foundation",
+    group: 16,
+    period: 2,
+    year: 2011,
+    creator: "LinkedIn / Apache",
+    latency: "Millisecond event streaming",
+    difficulty: "Advanced",
+    pipPackage: "confluent-kafka>=2.3.0",
+    tagline: "Distributed event streaming platform for real-time telemetry and features.",
+    description: "High-throughput, fault-tolerant publish-subscribe messaging system powering real-time fraud detection, clickstreams, and online feature stores.",
+    whenToUse: [
+      "Ingesting millions of real-time user events per second for live ML scoring.",
+      "Decoupling microservices and feeding online feature stores."
+    ],
+    whenNotToUse: [
+      "Simple nightly CSV batch jobs (massive operational overkill)."
+    ],
+    codeSnippet: `from confluent_kafka import Producer\np = Producer({'bootstrap.servers': 'localhost:9092'})\np.produce('user-events', value='{"user": "CUST-42", "event": "login"}')`,
+    synergies: ["Spark", "FastAPI", "Kubernetes"],
+    docsUrl: "https://kafka.apache.org"
+  },
+  {
+    atomicNumber: 9,
+    symbol: "Gr",
+    name: "Guardrails AI",
+    category: "xai-governance",
+    group: 17,
+    period: 2,
+    year: 2023,
+    creator: "Shreya Rajpal",
+    latency: "LLM I/O validation",
+    difficulty: "Intermediate",
+    pipPackage: "guardrails-ai>=0.4.0",
+    tagline: "Adding structure, type, and safety guarantees to LLM outputs.",
+    description: "Validates inputs and outputs of Large Language Models against PII leakage, prompt injection, toxicity, and strict JSON schemas.",
+    whenToUse: [
+      "Enforcing enterprise safety policies and structured JSON on production LLM APIs.",
+      "Preventing hallucinations and PII leaks in customer-facing chatbots."
+    ],
+    whenNotToUse: [
+      "Classical tabular binary classification models."
+    ],
+    codeSnippet: `from guardrails import Guard\nguard = Guard().use(DetectPII, on_fail="fix")\nvalidated = guard.validate("Contact user@example.com")`,
+    synergies: ["Gemini", "Claude", "FastAPI"],
+    docsUrl: "https://www.guardrailsai.com"
   },
   {
     atomicNumber: 10,
@@ -134,8 +244,10 @@ export const ELEMENTS = [
     year: 2016,
     creator: "Marco Tulio Ribeiro",
     latency: "Perturbation sampling",
+    difficulty: "Intermediate",
+    pipPackage: "lime>=0.2.0",
     tagline: "Local Interpretable Model-agnostic Explanations.",
-    description: "Explains the predictions of any machine learning classifier by learning an interpretable model locally around the prediction.",
+    description: "Explains predictions of any classifier by fitting a sparse, locally faithful linear surrogate model around an individual observation.",
     whenToUse: [
       "Explaining black-box predictions on text, tabular, and image classifiers.",
       "Auditing individual customer decisions without white-box model access."
@@ -153,25 +265,27 @@ export const ELEMENTS = [
   // ==========================================
   {
     atomicNumber: 11,
-    symbol: "Dk",
+    symbol: "Db",
     name: "DuckDB",
     category: "data-foundation",
     group: 1,
     period: 3,
     year: 2019,
     creator: "Hannes Mühleisen / Mark Raasveldt",
-    latency: "Sub-second vectorized columnar SQL",
-    tagline: "An in-process SQL OLAP database management system.",
-    description: "The 'SQLite for Analytics'. Executes sub-second SQL queries directly on CSV, Parquet, and Pandas DataFrames with zero external database setup.",
+    latency: "Sub-second vectorized SQL",
+    difficulty: "Beginner",
+    pipPackage: "duckdb>=0.10.0",
+    tagline: "The 'SQLite for Analytics' — in-process vectorized SQL OLAP engine.",
+    description: "Executes blazingly fast analytical SQL directly on CSV, Parquet, S3, and Pandas DataFrames with zero external database server overhead.",
     whenToUse: [
       "Fast analytical SQL queries and cohort rollups directly on local files.",
       "Feature engineering on datasets up to 100GB without cluster overhead."
     ],
     whenNotToUse: [
-      "High-concurrency transactional OLTP systems (use PostgreSQL/MySQL)."
+      "High-concurrency transactional OLTP web backends (use PostgreSQL)."
     ],
     codeSnippet: `import duckdb\nquery = "SELECT contract, AVG(churn) FROM 'data/*.parquet' GROUP BY 1"\nres = duckdb.query(query).df()`,
-    synergies: ["PyArrow", "Polars", "Pandas"],
+    synergies: ["PyArrow", "Polars", "Pandas", "dbt"],
     docsUrl: "https://duckdb.org"
   },
   {
@@ -184,14 +298,16 @@ export const ELEMENTS = [
     year: 2014,
     creator: "Tianqi Chen",
     latency: "Multi-threaded CPU/GPU",
+    difficulty: "Intermediate",
+    pipPackage: "xgboost>=2.0.0",
     tagline: "Scalable, Portable and Distributed Gradient Boosting Library.",
-    description: "Optimized distributed gradient boosting library designed to be highly efficient, flexible, and portable.",
+    description: "Optimized gradient boosting library with L1/L2 regularization, sparsity-aware split finding, and built-in handling for imbalanced data.",
     whenToUse: [
-      "Dominating competitive tabular benchmarks and production Kaggle use-cases.",
+      "Dominating competitive tabular benchmarks and production enterprise ML.",
       "Handling missing values and scale-pos-weight imbalanced datasets."
     ],
     whenNotToUse: [
-      "Ultra-wide categorical columns with hundreds of unique high-cardinality levels (CatBoost or LightGBM may be faster)."
+      "Unstructured raw images, audio, or natural language generation."
     ],
     codeSnippet: `import xgboost as xgb\nclf = xgb.XGBClassifier(n_estimators=100, max_depth=4, learning_rate=0.05)\nclf.fit(X_train, y_train)`,
     synergies: ["Scikit-Learn", "SHAP", "Optuna"],
@@ -207,18 +323,120 @@ export const ELEMENTS = [
     year: 2001,
     creator: "Travis Oliphant / Pearu Peterson",
     latency: "C/Fortran native speed",
-    tagline: "Fundamental algorithms for scientific computing in Python.",
-    description: "Provides algorithms for statistical distribution testing, Kolmogorov-Smirnov tests, optimization, signal processing, and ODE solvers.",
+    difficulty: "Beginner",
+    pipPackage: "scipy>=1.12.0",
+    tagline: "Fundamental algorithms for scientific computing and statistical tests.",
+    description: "Provides algorithms for statistical distribution testing (Kolmogorov-Smirnov, Chi-Square), optimization, sparse matrices, and signal processing.",
     whenToUse: [
-      "Running two-sample statistical tests (e.g. KS-test, Chi-square) for data drift.",
-      "Scientific mathematical optimization and signal transformations."
+      "Running two-sample statistical tests (KS-test, Wasserstein) for data drift.",
+      "Mathematical optimization and scientific curve fitting."
     ],
     whenNotToUse: [
-      "Simple dataframe group-by aggregations (use DuckDB/Polars)."
+      "Simple dataframe group-by aggregations (use DuckDB or Polars)."
     ],
     codeSnippet: `from scipy import stats\nstat, p_val = stats.ks_2samp(baseline_feat, current_feat)\nprint(f"Drift alert: {p_val < 0.05}")`,
-    synergies: ["NumPy", "Evidently AI"],
+    synergies: ["NumPy", "Evidently AI", "Statsmodels"],
     docsUrl: "https://scipy.org"
+  },
+  {
+    atomicNumber: 14,
+    symbol: "Sm",
+    name: "Statsmodels",
+    category: "core-ml",
+    group: 14,
+    period: 3,
+    year: 2009,
+    creator: "Skipper Seabold / Josef Perktold",
+    latency: "Statistical inference",
+    difficulty: "Intermediate",
+    pipPackage: "statsmodels>=0.14.0",
+    tagline: "Econometrics, statistical inference, p-values, and time-series ARIMA.",
+    description: "Complements Scikit-Learn by providing rigorous statistical summaries, confidence intervals, hypothesis tests, OLS, GLM, and SARIMAX models.",
+    whenToUse: [
+      "Causal inference, A/B test analysis, and econometric regressions needing p-values.",
+      "Classical time-series decomposition and forecasting."
+    ],
+    whenNotToUse: [
+      "High-dimensional non-linear predictive black-box modeling."
+    ],
+    codeSnippet: `import statsmodels.api as sm\nmodel = sm.OLS(y, sm.add_constant(X)).fit()\nprint(model.summary())`,
+    synergies: ["SciPy", "Pandas", "NumPy"],
+    docsUrl: "https://www.statsmodels.org"
+  },
+  {
+    atomicNumber: 15,
+    symbol: "Im",
+    name: "Imbalanced-learn",
+    category: "feature-eng",
+    group: 15,
+    period: 3,
+    year: 2014,
+    creator: "Guillaume Lemaitre",
+    latency: "Scikit-Learn compatible",
+    difficulty: "Intermediate",
+    pipPackage: "imbalanced-learn>=0.12.0",
+    tagline: "Resampling techniques (SMOTE, Tomek links) for imbalanced datasets.",
+    description: "Scikit-Learn contrib package offering over-sampling, under-sampling, and balanced ensemble methods for fraud and churn classification.",
+    whenToUse: [
+      "Experimenting with SMOTE or BalancedRandomForest inside cross-validation pipelines.",
+      "Addressing extreme 99:1 class imbalance alongside threshold tuning."
+    ],
+    whenNotToUse: [
+      "Applying SMOTE before train/test split (causes severe data leakage!)."
+    ],
+    codeSnippet: `from imblearn.pipeline import Pipeline\nfrom imblearn.over_sampling import SMOTE\npipe = Pipeline([('smote', SMOTE()), ('clf', model)])`,
+    synergies: ["Scikit-Learn", "XGBoost", "LightGBM"],
+    docsUrl: "https://imbalanced-learn.org"
+  },
+  {
+    atomicNumber: 16,
+    symbol: "Sp",
+    name: "Apache Spark",
+    category: "data-foundation",
+    group: 16,
+    period: 3,
+    year: 2014,
+    creator: "Matei Zaharia / UC Berkeley",
+    latency: "Petabyte distributed cluster",
+    difficulty: "Advanced",
+    pipPackage: "pyspark>=3.5.0",
+    tagline: "Unified analytics engine for large-scale distributed data processing.",
+    description: "Processes terabytes to petabytes of data across distributed clusters using PySpark DataFrames, Spark SQL, and Structured Streaming.",
+    whenToUse: [
+      "Terabyte-scale enterprise ETL pipelines that cannot fit on a single machine.",
+      "Lakehouse architectures (Databricks / Delta Lake / Iceberg)."
+    ],
+    whenNotToUse: [
+      "Datasets under 50GB where DuckDB or Polars run 10x faster on one node."
+    ],
+    codeSnippet: `from pyspark.sql import SparkSession\nspark = SparkSession.builder.appName("ETL").getOrCreate()\ndf = spark.read.parquet("s3://bucket/events/")`,
+    synergies: ["Kafka", "Airflow", "MLflow", "PyArrow"],
+    docsUrl: "https://spark.apache.org"
+  },
+  {
+    atomicNumber: 17,
+    symbol: "Pg",
+    name: "pgvector",
+    category: "vector-db",
+    group: 17,
+    period: 3,
+    year: 2021,
+    creator: "Andrew Kane",
+    latency: "HNSW / IVFFlat in Postgres",
+    difficulty: "Beginner",
+    pipPackage: "pgvector>=0.2.5",
+    tagline: "Open-source vector similarity search directly inside PostgreSQL.",
+    description: "Adds vector column types and HNSW indexing directly into PostgreSQL, eliminating the need to maintain a separate vector database.",
+    whenToUse: [
+      "Teams already running PostgreSQL who want ACID-compliant RAG vector search.",
+      "Joining relational business metadata with semantic embeddings in one SQL query."
+    ],
+    whenNotToUse: [
+      "Multi-billion vector dedicated high-QPS specialized search engines (use Qdrant/Milvus)."
+    ],
+    codeSnippet: `SELECT id, content FROM docs\nORDER BY embedding <-> '[0.12, -0.45, 0.88]'\nLIMIT 5;`,
+    synergies: ["FastAPI", "LangChain", "Docker"],
+    docsUrl: "https://github.com/pgvector/pgvector"
   },
   {
     atomicNumber: 18,
@@ -229,7 +447,9 @@ export const ELEMENTS = [
     period: 3,
     year: 2020,
     creator: "Elena Samuylova / Emeli Dral",
-    latency: "Batch evaluation suite",
+    latency: "Batch observability suite",
+    difficulty: "Intermediate",
+    pipPackage: "evidently>=0.4.15",
     tagline: "Open-source ML observability, data drift, and quality monitoring.",
     description: "Analyzes machine learning models and data pipelines from validation to production, generating automated drift and performance reports.",
     whenToUse: [
@@ -240,7 +460,7 @@ export const ELEMENTS = [
       "Real-time sub-millisecond API proxy filtering."
     ],
     codeSnippet: `from evidently.report import Report\nfrom evidently.metric_preset import DataDriftPreset\nreport = Report(metrics=[DataDriftPreset()])\nreport.run(reference_data=ref, current_data=curr)`,
-    synergies: ["Scikit-Learn", "FastAPI", "MLflow"],
+    synergies: ["Scikit-Learn", "FastAPI", "MLflow", "SciPy"],
     docsUrl: "https://www.evidentlyai.com"
   },
 
@@ -257,16 +477,18 @@ export const ELEMENTS = [
     year: 2020,
     creator: "Ritchie Vink",
     latency: "Multi-threaded Rust Arrow engine",
+    difficulty: "Intermediate",
+    pipPackage: "polars>=0.20.0",
     tagline: "Lightning-fast DataFrame library written in Rust.",
-    description: "Blazingly fast DataFrames built from the ground up on Apache Arrow, utilizing all CPU cores with a smart query optimizer.",
+    description: "Blazingly fast DataFrames built from the ground up on Apache Arrow, utilizing all CPU cores with a lazy query optimizer.",
     whenToUse: [
       "Data processing pipelines where Pandas becomes too slow or runs out of memory.",
-      "Complex analytical queries with lazy evaluation."
+      "Complex analytical expressions with parallel lazy evaluation."
     ],
     whenNotToUse: [
-      "Legacy codebases deeply coupled with custom NumPy index mutability."
+      "Legacy codebases deeply coupled with custom Pandas index mutability."
     ],
-    codeSnippet: `import polars as pl\ndf = pl.read_csv("telemetry.csv")\nres = df.group_by("contract").agg(pl.col("churn").mean())`,
+    codeSnippet: `import polars as pl\ndf = pl.scan_csv("telemetry.csv")\nres = df.group_by("contract").agg(pl.col("churn").mean()).collect()`,
     synergies: ["PyArrow", "DuckDB"],
     docsUrl: "https://pola.rs"
   },
@@ -279,17 +501,19 @@ export const ELEMENTS = [
     period: 4,
     year: 2016,
     creator: "Microsoft",
-    latency: "Ultra-fast histogram-based boosting",
-    tagline: "A fast, distributed, high performance gradient boosting framework.",
-    description: "Uses tree-based learning algorithms with histogram-based binning and leaf-wise tree growth, achieving blazing training speed.",
+    latency: "Histogram-based fast boosting",
+    difficulty: "Intermediate",
+    pipPackage: "lightgbm>=4.3.0",
+    tagline: "A fast, distributed, high-performance gradient boosting framework.",
+    description: "Uses histogram-based binning and leaf-wise tree growth, achieving blazing training speed and low memory usage on large tabular data.",
     whenToUse: [
-      "Massive tabular datasets with millions of rows.",
+      "Massive tabular datasets with millions of rows and hundreds of features.",
       "Native handling of categorical features without manual one-hot encoding."
     ],
     whenNotToUse: [
-      "Small datasets under 10,000 rows (can easily overfit if max_depth is unrestricted)."
+      "Tiny datasets under 1,000 rows without careful regularization (prone to overfit)."
     ],
-    codeSnippet: `import lightgbm as lgb\nclf = lgb.LGBMClassifier(num_leaves=31, learning_rate=0.05, n_estimators=100)\nclf.fit(X_train, y_train)`,
+    codeSnippet: `import lightgbm as lgb\nclf = lgb.LGBMClassifier(num_leaves=31, learning_rate=0.05, n_estimators=150)\nclf.fit(X_train, y_train)`,
     synergies: ["Scikit-Learn", "SHAP", "Optuna"],
     docsUrl: "https://lightgbm.readthedocs.io"
   },
@@ -303,17 +527,19 @@ export const ELEMENTS = [
     year: 2018,
     creator: "Preferred Networks",
     latency: "Bayesian TPE / Hyperband",
-    tagline: "An open source hyperparameter optimization framework to automate search.",
-    description: "Features define-by-run API, cutting-edge Tree-structured Parzen Estimator (TPE) Bayesian search, and intelligent early stopping pruning.",
+    difficulty: "Intermediate",
+    pipPackage: "optuna>=3.6.0",
+    tagline: "Next-generation hyperparameter optimization framework.",
+    description: "Features define-by-run API, Tree-structured Parzen Estimator (TPE) Bayesian search, and intelligent pruning of underperforming trials.",
     whenToUse: [
       "Automating hyperparameter tuning for XGBoost, LightGBM, and Deep Learning.",
-      "Minimizing compute cost via pruning underperforming trials."
+      "Minimizing compute cost via early trial pruning."
     ],
     whenNotToUse: [
-      "Simple grid search on 2 trivial parameters (overhead not needed)."
+      "Simple grid search on 2 trivial parameters."
     ],
-    codeSnippet: `import optuna\ndef objective(trial):\n    lr = trial.suggest_float('lr', 1e-4, 1e-1, log=True)\n    return score\nstudy = optuna.create_study()\nstudy.optimize(objective, n_trials=50)`,
-    synergies: ["XGBoost", "LightGBM", "PyTorch"],
+    codeSnippet: `import optuna\ndef objective(trial):\n    lr = trial.suggest_float('lr', 1e-4, 1e-1, log=True)\n    return evaluate(lr)\nstudy = optuna.create_study(direction="maximize")\nstudy.optimize(objective, n_trials=50)`,
+    synergies: ["XGBoost", "LightGBM", "PyTorch", "MLflow"],
     docsUrl: "https://optuna.org"
   },
   {
@@ -324,19 +550,21 @@ export const ELEMENTS = [
     group: 4,
     period: 4,
     year: 2016,
-    creator: "Meta AI / Soumith Chintala",
-    latency: "GPU / TPU Tensor computation",
-    tagline: "Tensors and Dynamic neural networks in Python with strong GPU acceleration.",
-    description: "The dominant deep learning framework worldwide for academic AI research, LLM pre-training, computer vision, and foundation models.",
+    creator: "Meta AI",
+    latency: "GPU / TPU Tensor compute",
+    difficulty: "Intermediate",
+    pipPackage: "torch>=2.2.0",
+    tagline: "Tensors and dynamic neural networks with strong GPU acceleration.",
+    description: "The dominant deep learning framework worldwide for AI research, LLM pre-training, computer vision, and `torch.compile` graph optimization.",
     whenToUse: [
       "Training and fine-tuning neural networks, Transformers, Diffusion, and LLMs.",
-      "Dynamic computational graphs and complex non-standard architectures."
+      "Dynamic computational graphs and custom research architectures."
     ],
     whenNotToUse: [
-      "Standard tabular enterprise problems where Gradient Boosted Trees outperform neural nets."
+      "Standard tabular business data where GBDTs (LightGBM/XGBoost) outperform deep nets."
     ],
     codeSnippet: `import torch\nimport torch.nn as nn\nmodel = nn.Sequential(nn.Linear(64, 128), nn.ReLU(), nn.Linear(128, 2))`,
-    synergies: ["TorchVision", "HuggingFace", "vLLM", "ONNX"],
+    synergies: ["Lightning", "HuggingFace", "vLLM", "ONNX"],
     docsUrl: "https://pytorch.org"
   },
   {
@@ -349,17 +577,19 @@ export const ELEMENTS = [
     year: 2018,
     creator: "Google Research",
     latency: "XLA compiled GPU/TPU",
-    tagline: "Composable transformations of Python+NumPy programs: differentiate, vectorize, JIT.",
-    description: "Combines Autograd and XLA compilation for high-performance machine learning research and hardware-accelerated array computing.",
+    difficulty: "Advanced",
+    pipPackage: "jax>=0.4.25",
+    tagline: "Composable transformations of NumPy programs: grad, jit, vmap, pmap.",
+    description: "Combines Autograd and XLA compilation for extreme-performance machine learning research and multi-pod TPU/GPU array computing.",
     whenToUse: [
-      "Extreme-scale scientific simulations, reinforcement learning, and LLM training (TPU pods).",
-      "Functional programming with JIT (`jax.jit`), vectorization (`jax.vmap`), and gradients (`jax.grad`)."
+      "Extreme-scale scientific simulations, RL, and TPU pod LLM pre-training.",
+      "Pure functional programming with JIT compilation and auto-vectorization."
     ],
     whenNotToUse: [
-      "Turnkey standard transfer learning with minimal boilerplate."
+      "Turnkey transfer learning with minimal functional boilerplate."
     ],
     codeSnippet: `import jax\nimport jax.numpy as jnp\n@jax.jit\ndef loss(w, x, y): return jnp.sum((x @ w - y)**2)\ngrad_fn = jax.grad(loss)`,
-    synergies: ["Flax", "OpenXLA", "NumPy"],
+    synergies: ["Keras", "NumPy"],
     docsUrl: "https://jax.readthedocs.io"
   },
   {
@@ -371,18 +601,20 @@ export const ELEMENTS = [
     period: 4,
     year: 2015,
     creator: "Google Brain",
-    latency: "Industrial edge-to-cloud graph",
-    tagline: "An end-to-end open source platform for machine learning.",
-    description: "Comprehensive enterprise machine learning framework with comprehensive deployment capabilities (TFLite, TF.js, TF Serving).",
+    latency: "Edge-to-cloud graph",
+    difficulty: "Intermediate",
+    pipPackage: "tensorflow>=2.16.0",
+    tagline: "An end-to-end open-source platform for production machine learning.",
+    description: "Comprehensive enterprise deep learning framework with mature mobile/edge (LiteRT / TFLite) and browser (TF.js) deployment tooling.",
     whenToUse: [
-      "Embedded microcontrollers (TFLite) and in-browser inference (TensorFlow.js).",
-      "Existing enterprise production pipelines standardized on the TF ecosystem."
+      "Embedded microcontrollers (TFLite) and in-browser client inference (TF.js).",
+      "Enterprise pipelines already standardized on TFX and TF Serving."
     ],
     whenNotToUse: [
-      "Cutting-edge modern AI generative research (the academic community has largely shifted to PyTorch)."
+      "Bleeding-edge generative AI research where PyTorch has wider repo coverage."
     ],
-    codeSnippet: `import tensorflow as tf\nmodel = tf.keras.models.Sequential([\n    tf.keras.layers.Dense(64, activation='relu'),\n    tf.keras.layers.Dense(1, activation='sigmoid')\n])`,
-    synergies: ["Keras", "TFLite"],
+    codeSnippet: `import tensorflow as tf\nmodel = tf.keras.Sequential([\n    tf.keras.layers.Dense(64, activation='relu'),\n    tf.keras.layers.Dense(1, activation='sigmoid')\n])`,
+    synergies: ["Keras", "ONNX"],
     docsUrl: "https://www.tensorflow.org"
   },
   {
@@ -394,19 +626,71 @@ export const ELEMENTS = [
     period: 4,
     year: 2015,
     creator: "François Chollet",
-    latency: "High-level API abstraction",
-    tagline: "Simple. Flexible. Powerful. Multi-backend Deep Learning.",
-    description: "Keras 3 provides a unified, user-friendly API that can run seamlessly on top of JAX, PyTorch, or TensorFlow.",
+    latency: "Multi-backend high-level API",
+    difficulty: "Beginner",
+    pipPackage: "keras>=3.0.0",
+    tagline: "Multi-backend Deep Learning for JAX, PyTorch, and TensorFlow.",
+    description: "Keras 3 provides a unified, human-centered deep learning API that runs seamlessly across JAX, PyTorch, or TensorFlow without code changes.",
     whenToUse: [
-      "Writing deep learning code once and running it on JAX, PyTorch, or TF backends.",
-      "Fast, readable prototyping of deep neural networks."
+      "Writing deep learning models once and switching backends seamlessly.",
+      "Clean, readable prototyping and teaching neural network fundamentals."
     ],
     whenNotToUse: [
-      "Low-level CUDA kernel manipulation."
+      "Writing low-level custom Triton or CUDA GPU kernels."
     ],
-    codeSnippet: `import keras\nmodel = keras.Sequential([keras.layers.Dense(32, activation="relu"), keras.layers.Dense(1)])`,
+    codeSnippet: `import os; os.environ["KERAS_BACKEND"] = "jax"\nimport keras\nmodel = keras.Sequential([keras.layers.Dense(32, activation="relu"), keras.layers.Dense(1)])`,
     synergies: ["PyTorch", "JAX", "TensorFlow"],
     docsUrl: "https://keras.io"
+  },
+  {
+    atomicNumber: 26,
+    symbol: "Lt",
+    name: "Lightning",
+    category: "deep-learning",
+    group: 8,
+    period: 4,
+    year: 2019,
+    creator: "William Falcon",
+    latency: "Multi-GPU DDP / FSDP",
+    difficulty: "Intermediate",
+    pipPackage: "lightning>=2.2.0",
+    tagline: "Scale PyTorch models across multi-GPU clusters with zero boilerplate.",
+    description: "Organizes PyTorch research code cleanly into LightningModules, automating mixed precision, checkpointing, and distributed training.",
+    whenToUse: [
+      "Eliminating messy PyTorch training loops and scaling to multi-node GPUs.",
+      "Enforcing clean engineering structure across deep learning teams."
+    ],
+    whenNotToUse: [
+      "Simple 20-line toy scripts where plain PyTorch is more transparent."
+    ],
+    codeSnippet: `import lightning as L\ntrainer = L.Trainer(max_epochs=10, accelerator="gpu", devices=4)\ntrainer.fit(model, train_loader)`,
+    synergies: ["PyTorch", "Weights & Biases", "Ray"],
+    docsUrl: "https://lightning.ai"
+  },
+  {
+    atomicNumber: 27,
+    symbol: "Cv",
+    name: "OpenCV",
+    category: "deep-learning",
+    group: 9,
+    period: 4,
+    year: 2000,
+    creator: "Intel / Gary Bradski",
+    latency: "Real-time C++ SIMD",
+    difficulty: "Beginner",
+    pipPackage: "opencv-python>=4.9.0",
+    tagline: "Open Source Computer Vision and real-time image processing library.",
+    description: "The foundational C++/Python library for video capture, image preprocessing, geometric transforms, and edge computer vision.",
+    whenToUse: [
+      "Real-time webcam/RTSP video decoding, resizing, and frame preprocessing.",
+      "Classical computer vision (contours, homography, optical flow)."
+    ],
+    whenNotToUse: [
+      "Training modern Vision Transformers or diffusion models (use PyTorch)."
+    ],
+    codeSnippet: `import cv2\nimg = cv2.imread("frame.jpg")\nrgb = cv2.cvtColor(cv2.resize(img, (224, 224)), cv2.COLOR_BGR2RGB)`,
+    synergies: ["PyTorch", "NumPy", "ONNX"],
+    docsUrl: "https://opencv.org"
   },
   {
     atomicNumber: 30,
@@ -417,18 +701,20 @@ export const ELEMENTS = [
     period: 4,
     year: 2022,
     creator: "Chroma",
-    latency: "Sub-10ms local ANN search",
-    tagline: "The AI-native open-source embedding database.",
-    description: "Lightweight, developer-friendly vector database designed to build AI applications with embeddings, LangChain, and RAG.",
+    latency: "Sub-10ms embedded ANN",
+    difficulty: "Beginner",
+    pipPackage: "chromadb>=0.4.24",
+    tagline: "The AI-native open-source embedded vector database.",
+    description: "Lightweight, developer-friendly embedding database designed for rapid local RAG prototyping with zero external server setup.",
     whenToUse: [
-      "Local prototyping and embedded RAG pipelines without running a dedicated cluster.",
-      "Storing and querying semantic document vectors."
+      "Local prototyping, notebooks, and embedded RAG without managing clusters.",
+      "Storing and querying semantic document vectors rapidly."
     ],
     whenNotToUse: [
-      "Billion-scale enterprise distributed vector storage (use Qdrant or Milvus)."
+      "Billion-scale multi-tenant distributed enterprise clusters (use Qdrant or Milvus)."
     ],
-    codeSnippet: `import chromadb\nclient = chromadb.Client()\ncollection = client.create_collection("docs")\ncollection.add(documents=["Doc A", "Doc B"], ids=["id1", "id2"])`,
-    synergies: ["LangChain", "LlamaIndex", "FastAPI"],
+    codeSnippet: `import chromadb\nclient = chromadb.Client()\ncol = client.create_collection("docs")\ncol.add(documents=["Churn guide", "LTV math"], ids=["id1", "id2"])`,
+    synergies: ["LangChain", "LlamaIndex", "Ollama"],
     docsUrl: "https://www.trychroma.com"
   },
   {
@@ -440,19 +726,46 @@ export const ELEMENTS = [
     period: 4,
     year: 2021,
     creator: "Edo Liberty",
-    latency: "Serverless <50ms vector query",
-    tagline: "The vector database to build knowledgeable AI applications.",
-    description: "Managed serverless vector database providing low latency, high scale vector indexing and retrieval for generative AI and RAG.",
+    latency: "Serverless <50ms query",
+    difficulty: "Beginner",
+    pipPackage: "pinecone-client>=3.2.0",
+    tagline: "Fully managed serverless vector database for production AI.",
+    description: "Managed cloud vector database delivering low-latency, auto-scaling semantic retrieval with hybrid dense + sparse search.",
     whenToUse: [
-      "Fully managed vector search infrastructure without maintaining self-hosted servers.",
-      "High-concurrency production RAG systems."
+      "Production RAG where teams prefer zero-ops managed cloud infrastructure.",
+      "High-concurrency semantic search with namespace isolation."
     ],
     whenNotToUse: [
-      "Air-gapped on-premise deployments requiring 100% self-hosted open-source software."
+      "Air-gapped on-premise environments requiring 100% open-source self-hosting."
     ],
-    codeSnippet: `from pinecone import Pinecone\npc = Pinecone(api_key="KEY")\nindex = pc.Index("customer-vectors")\nresults = index.query(vector=[0.1, 0.2], top_k=3)`,
-    synergies: ["LangChain", "OpenAI", "FastAPI"],
+    codeSnippet: `from pinecone import Pinecone\npc = Pinecone(api_key="KEY")\nindex = pc.Index("knowledge")\nres = index.query(vector=[0.1, 0.2], top_k=3)`,
+    synergies: ["LangChain", "GPT-4o", "FastAPI"],
     docsUrl: "https://www.pinecone.io"
+  },
+  {
+    atomicNumber: 32,
+    symbol: "Wv",
+    name: "Weaviate",
+    category: "vector-db",
+    group: 14,
+    period: 4,
+    year: 2019,
+    creator: "Bob van Luijt",
+    latency: "Go-native hybrid BM25+ANN",
+    difficulty: "Intermediate",
+    pipPackage: "weaviate-client>=4.5.0",
+    tagline: "Open-source AI-native vector database with built-in hybrid search.",
+    description: "Combines keyword search (BM25) and vector search seamlessly with GraphQL/gRPC APIs and native multimodal vectorization modules.",
+    whenToUse: [
+      "Hybrid search combining exact keyword matching with semantic similarity.",
+      "Multi-tenant enterprise RAG with schema governance."
+    ],
+    whenNotToUse: [
+      "Tiny local scripts where in-memory FAISS or Chroma is simpler."
+    ],
+    codeSnippet: `import weaviate\nclient = weaviate.connect_to_local()\nres = client.collections.get("Docs").query.hybrid(query="churn", limit=5)`,
+    synergies: ["Docker", "Kubernetes", "LlamaIndex"],
+    docsUrl: "https://weaviate.io"
   },
   {
     atomicNumber: 36,
@@ -463,18 +776,20 @@ export const ELEMENTS = [
     period: 4,
     year: 2019,
     creator: "Miro Dudik / Microsoft",
-    latency: "Metric assessment suite",
-    tagline: "Empowering developers of AI systems to assess their fairness.",
-    description: "Python package that empowers developers to assess and mitigate demographic disparities, ensuring algorithmic fairness across sensitive attributes.",
+    latency: "Fairness audit suite",
+    difficulty: "Intermediate",
+    pipPackage: "fairlearn>=0.10.0",
+    tagline: "Assess and mitigate algorithmic bias and demographic disparities.",
+    description: "Empowers ML engineers to audit models across sensitive groups (age, gender, region) and apply fairness-aware post-processing constraints.",
     whenToUse: [
-      "Auditing credit, insurance, or hiring ML models for demographic disparity and equalized odds.",
-      "Mitigating algorithmic bias during training."
+      "Auditing credit, insurance, hiring, or healthcare models for demographic parity.",
+      "Meeting regulatory compliance standards (e.g. EU AI Act)."
     ],
     whenNotToUse: [
-      "Pure unsupervised clustering where ground truth sensitive labels do not exist."
+      "Unsupervised tasks where sensitive demographic attributes are unavailable."
     ],
-    codeSnippet: `from fairlearn.metrics import MetricFrame, selection_rate\nframe = MetricFrame(metrics=selection_rate, y_true=y, y_pred=preds, sensitive_features=gender)`,
-    synergies: ["Scikit-Learn", "SHAP"],
+    codeSnippet: `from fairlearn.metrics import MetricFrame, selection_rate\nframe = MetricFrame(metrics=selection_rate, y_true=y, y_pred=preds, sensitive_features=group)`,
+    synergies: ["Scikit-Learn", "SHAP", "Evidently AI"],
     docsUrl: "https://fairlearn.org"
   },
 
@@ -491,17 +806,19 @@ export const ELEMENTS = [
     year: 2016,
     creator: "Apache Software Foundation",
     latency: "Zero-copy shared memory IPC",
-    tagline: "A cross-language development platform for in-memory columnar data.",
-    description: "Specifies a standardized language-independent columnar memory format for flat and hierarchical data, organized for efficient analytic operations.",
+    difficulty: "Intermediate",
+    pipPackage: "pyarrow>=15.0.0",
+    tagline: "Cross-language columnar memory format for zero-copy analytics.",
+    description: "The invisible backbone of modern data science: enables zero-copy data exchange between DuckDB, Polars, Pandas, Spark, and Parquet.",
     whenToUse: [
-      "Zero-copy interoperability between Python, C++, DuckDB, and Parquet.",
-      "Streaming large datasets through memory without serialization penalty."
+      "Zero-copy interoperability between Python, C++, Rust, and Parquet files.",
+      "High-speed columnar storage and memory-mapped datasets."
     ],
     whenNotToUse: [
-      "Interactive data manipulation syntax (use Polars or DuckDB on top of Arrow)."
+      "Direct high-level data wrangling syntax (use Polars or DuckDB on top of Arrow)."
     ],
-    codeSnippet: `import pyarrow.parquet as pq\ntable = pq.read_table("telemetry.parquet")\nprint(f"Columns: {table.column_names}")`,
-    synergies: ["DuckDB", "Polars", "Pandas"],
+    codeSnippet: `import pyarrow.parquet as pq\ntable = pq.read_table("telemetry.parquet")\nprint(f"Rows: {table.num_rows}, Schema: {table.column_names}")`,
+    synergies: ["DuckDB", "Polars", "Pandas", "Apache Spark"],
     docsUrl: "https://arrow.apache.org"
   },
   {
@@ -513,17 +830,19 @@ export const ELEMENTS = [
     period: 5,
     year: 2017,
     creator: "Yandex",
-    latency: "Fast GPU prediction",
-    tagline: "High-performance gradient boosting on decision trees with categorical features.",
-    description: "State-of-the-art gradient boosting that handles categorical variables automatically with target encoding, avoiding target leakage.",
+    latency: "Oblivious trees GPU/CPU",
+    difficulty: "Intermediate",
+    pipPackage: "catboost>=1.2.3",
+    tagline: "Gradient boosting with native ordered target encoding for categoricals.",
+    description: "Uses symmetric (oblivious) decision trees that act as strong regularizers and handle high-cardinality categorical columns without target leakage.",
     whenToUse: [
-      "Tabular datasets with diverse, high-cardinality categorical variables.",
-      "Applications requiring superior out-of-the-box accuracy with minimal hyperparameter tuning."
+      "Tabular datasets with rich, high-cardinality categorical features.",
+      "Strong out-of-the-box accuracy with minimal hyperparameter tuning."
     ],
     whenNotToUse: [
-      "Extremely dense image/audio unstructured data."
+      "Dense unstructured image, audio, or generative language workloads."
     ],
-    codeSnippet: `from catboost import CatBoostClassifier\nclf = CatBoostClassifier(iterations=150, cat_features=['contract', 'payment'])\nclf.fit(X_train, y_train)`,
+    codeSnippet: `from catboost import CatBoostClassifier\nclf = CatBoostClassifier(iterations=200, cat_features=['contract', 'payment'], verbose=0)\nclf.fit(X_train, y_train)`,
     synergies: ["Scikit-Learn", "SHAP"],
     docsUrl: "https://catboost.ai"
   },
@@ -536,18 +855,20 @@ export const ELEMENTS = [
     period: 5,
     year: 2017,
     creator: "Linux Foundation / Microsoft / Meta",
-    latency: "Cross-platform hardware compiled",
-    tagline: "Open Neural Network Exchange for machine learning interoperability.",
-    description: "Open format built to represent machine learning models, allowing models trained in PyTorch or Scikit-Learn to deploy on high-performance runtimes.",
+    latency: "Cross-platform compiled runtime",
+    difficulty: "Intermediate",
+    pipPackage: "onnxruntime>=1.17.0",
+    tagline: "Open Neural Network Exchange for hardware-agnostic ML deployment.",
+    description: "Standardized graph format allowing models trained in PyTorch or Scikit-Learn to run at peak C++ speed across CPUs, GPUs, edge, and browsers.",
     whenToUse: [
-      "Exporting PyTorch/Scikit-Learn models to run in C++, Go, C#, or mobile devices.",
-      "Hardware acceleration using ONNX Runtime (CPU/GPU/NPU)."
+      "Deploying Python-trained models into C++, Go, Rust, C#, or edge devices.",
+      "Achieving 2x–5x CPU inference speedup via ONNX Runtime."
     ],
     whenNotToUse: [
-      "Active research experimentation and model architecture prototyping."
+      "Active research experimentation with rapidly changing dynamic architectures."
     ],
-    codeSnippet: `import onnxruntime as ort\nsession = ort.InferenceSession("model.onnx")\noutputs = session.run(None, {"input": x_numpy})`,
-    synergies: ["PyTorch", "Scikit-Learn", "FastAPI"],
+    codeSnippet: `import onnxruntime as ort\nsess = ort.InferenceSession("churn_model.onnx")\noutputs = sess.run(None, {"input": x_float32})`,
+    synergies: ["PyTorch", "Scikit-Learn", "FastAPI", "TensorRT"],
     docsUrl: "https://onnx.ai"
   },
   {
@@ -559,15 +880,17 @@ export const ELEMENTS = [
     period: 5,
     year: 2016,
     creator: "NVIDIA",
-    latency: "Sub-millisecond NVIDIA GPU kernel",
-    tagline: "High-performance deep learning inference optimizer and runtime.",
-    description: "NVIDIA software development kit for high-performance deep learning inference, optimizing neural networks with FP16 and INT8 quantization.",
+    latency: "Sub-ms FP16/INT8 GPU",
+    difficulty: "Advanced",
+    pipPackage: "tensorrt>=10.0.0",
+    tagline: "High-performance deep learning inference optimizer for NVIDIA GPUs.",
+    description: "Compiles neural networks into fused CUDA kernels with FP16, FP8, and INT8 quantization to maximize GPU throughput.",
     whenToUse: [
-      "Maximizing inference throughput and minimizing latency on NVIDIA GPUs.",
-      "Ultra-low latency computer vision and LLM deployment."
+      "Squeezing maximum inference QPS and minimum latency out of NVIDIA GPUs.",
+      "Real-time autonomous driving, video analytics, and TensorRT-LLM serving."
     ],
     whenNotToUse: [
-      "Running models on non-NVIDIA hardware (AMD, Apple Silicon, ARM)."
+      "Running models on non-NVIDIA hardware (AMD, Apple Silicon, CPU-only)."
     ],
     codeSnippet: `import tensorrt as trt\nlogger = trt.Logger(trt.Logger.WARNING)\nbuilder = trt.Builder(logger)`,
     synergies: ["ONNX", "PyTorch", "Triton Server"],
@@ -582,40 +905,68 @@ export const ELEMENTS = [
     period: 5,
     year: 2021,
     creator: "Qdrant",
-    latency: "Rust-native high-throughput ANN",
-    tagline: "Vector Database for next-generation AI applications.",
-    description: "Vector similarity search engine and vector database written in Rust, offering payload-based filtering and distributed scalability.",
+    latency: "Rust-native high-QPS ANN",
+    difficulty: "Intermediate",
+    pipPackage: "qdrant-client>=1.8.0",
+    tagline: "High-performance Rust vector search engine with payload filtering.",
+    description: "Memory-efficient vector database built in Rust offering scalar/binary quantization, filtered HNSW search, and seamless horizontal scaling.",
     whenToUse: [
-      "Production RAG requiring complex payload filtering along with vector search.",
-      "High-throughput self-hosted or cloud vector storage."
+      "Production RAG requiring strict metadata payload filtering with vector search.",
+      "High-throughput self-hosted or managed vector clusters."
     ],
     whenNotToUse: [
-      "Simple embedded scripts where in-memory ChromaDB is sufficient."
+      "Trivial single-file notebook prototypes where in-memory Chroma is faster to start."
     ],
-    codeSnippet: `from qdrant_client import QdrantClient\nclient = QdrantClient("localhost", port=6333)\nclient.search(collection_name="docs", query_vector=[0.2, 0.1], limit=5)`,
-    synergies: ["FastAPI", "LangChain", "Docker"],
+    codeSnippet: `from qdrant_client import QdrantClient\nclient = QdrantClient("localhost", port=6333)\nhits = client.search(collection_name="docs", query_vector=[0.2, 0.1], limit=5)`,
+    synergies: ["FastAPI", "LangChain", "Docker", "LlamaIndex"],
     docsUrl: "https://qdrant.tech"
   },
   {
+    atomicNumber: 49,
+    symbol: "Mv",
+    name: "Milvus",
+    category: "vector-db",
+    group: 13,
+    period: 5,
+    year: 2019,
+    creator: "Zilliz / LF AI",
+    latency: "Billion-scale cloud-native ANN",
+    difficulty: "Advanced",
+    pipPackage: "pymilvus>=2.4.0",
+    tagline: "Cloud-native vector database built for billion-scale AI applications.",
+    description: "Decoupled storage-and-compute distributed vector database supporting GPU indexing (CAGRA), multi-vector hybrid search, and Kubernetes scaling.",
+    whenToUse: [
+      "Massive enterprise deployments scaling to hundreds of millions or billions of vectors."
+    ],
+    whenNotToUse: [
+      "Small local projects with fewer than 100k documents."
+    ],
+    codeSnippet: `from pymilvus import MilvusClient\nclient = MilvusClient("milvus_demo.db")\nres = client.search(collection_name="docs", data=[[0.1, 0.2]], limit=5)`,
+    synergies: ["Kubernetes", "Docker", "PyTorch"],
+    docsUrl: "https://milvus.io"
+  },
+  {
     atomicNumber: 50,
-    symbol: "Fa",
+    symbol: "Fs",
     name: "FAISS",
     category: "vector-db",
     group: 14,
     period: 5,
     year: 2017,
     creator: "Meta AI",
-    latency: "Blazing GPU/CPU index search",
-    tagline: "A library for efficient similarity search and clustering of dense vectors.",
-    description: "Contains algorithms that search in sets of vectors of any size, up to ones that may not fit in RAM, with dedicated GPU support.",
+    latency: "C++/GPU raw index speed",
+    difficulty: "Intermediate",
+    pipPackage: "faiss-cpu>=1.8.0",
+    tagline: "Library for ultra-fast similarity search and clustering of dense vectors.",
+    description: "Low-level C++/Python indexing toolkit (IVF, HNSW, PQ) powering similarity search across billions of vectors with optional multi-GPU acceleration.",
     whenToUse: [
-      "Extreme scale similarity search across hundreds of millions of vectors.",
-      "Custom vector indexing algorithms (IVF, HNSW, PQ)."
+      "Custom offline embedding search, deduplication, and high-speed research baselines.",
+      "Embedding vector search directly inside a Python microservice without network hops."
     ],
     whenNotToUse: [
-      "Out-of-the-box managed document storage with rich JSON metadata filtering."
+      "Applications needing CRUD updates, role-based access, and rich JSON filtering."
     ],
-    codeSnippet: `import faiss\nindex = faiss.IndexFlatL2(d=128)\nindex.add(embeddings)\nD, I = index.search(query, k=5)`,
+    codeSnippet: `import faiss\nindex = faiss.IndexFlatL2(128)\nindex.add(embeddings)\nD, I = index.search(query_vec, k=5)`,
     synergies: ["PyTorch", "NumPy"],
     docsUrl: "https://github.com/facebookresearch/faiss"
   },
@@ -628,18 +979,20 @@ export const ELEMENTS = [
     period: 5,
     year: 2017,
     creator: "Superconductive",
-    latency: "Data pipeline contract assertion",
-    tagline: "Shared standard for data quality and pipeline validation.",
-    description: "Helps data teams eliminate pipeline debt through data testing, documentation, and profiling before data reaches models.",
+    latency: "Data contract validation",
+    difficulty: "Intermediate",
+    pipPackage: "great-expectations>=0.18.0",
+    tagline: "Automated unit testing and data contracts for ML data pipelines.",
+    description: "Prevents silent pipeline corruption by asserting schema, null bounds, distributions, and uniqueness before data enters feature stores.",
     whenToUse: [
-      "Enforcing strict data contract assertions (e.g. non-null, bounded ranges) before ML ingestion.",
-      "Preventing garbage-in, garbage-out data corruption."
+      "Enforcing strict data contract assertions before ML training or batch scoring.",
+      "Eliminating garbage-in, garbage-out silent data failures."
     ],
     whenNotToUse: [
       "Post-model probability calibration (use CalibratedClassifierCV)."
     ],
     codeSnippet: `validator.expect_column_values_to_not_be_null(column="customer_id")\nvalidator.expect_column_values_to_be_between("monthly_charges", 10, 500)`,
-    synergies: ["DuckDB", "Pandas", "Airflow"],
+    synergies: ["DuckDB", "Pandas", "Airflow", "dbt"],
     docsUrl: "https://greatexpectations.io"
   },
 
@@ -655,18 +1008,20 @@ export const ELEMENTS = [
     period: 6,
     year: 2023,
     creator: "Google DeepMind",
-    latency: "Real-time multimodal / 1M-2M context",
-    tagline: "Google's most capable multimodal foundation AI model family.",
-    description: "Built from the ground up to be multimodal across text, code, audio, image, and video, offering massive 1M-2M context windows and native tool use.",
+    latency: "Native multimodal / 1M–2M ctx",
+    difficulty: "Beginner",
+    pipPackage: "google-genai>=0.3.0",
+    tagline: "Google DeepMind's natively multimodal frontier AI model family.",
+    description: "Built natively across text, code, images, audio, and video with massive 1M–2M token context windows, grounding, and agentic tool calling.",
     whenToUse: [
-      "Complex reasoning, agentic tool invocation, coding, and multi-hour video/audio analysis.",
-      "High-throughput enterprise workflows requiring massive token context."
+      "Complex reasoning, agentic workflows, codebase synthesis, and long video/PDF analysis.",
+      "High-throughput enterprise apps leveraging massive context caching."
     ],
     whenNotToUse: [
-      "Offline, disconnected edge microcontrollers (use quantized Ollama models)."
+      "Air-gapped offline environments without cloud API connectivity (use Ollama)."
     ],
-    codeSnippet: `from google import genai\nclient = genai.Client()\nresponse = client.models.generate_content(model="gemini-2.5-flash", contents="Explain churn XAI")\nprint(response.text)`,
-    synergies: ["Python", "LangChain", "FastAPI"],
+    codeSnippet: `from google import genai\nclient = genai.Client()\nres = client.models.generate_content(model="gemini-2.5-flash", contents="Explain SHAP")\nprint(res.text)`,
+    synergies: ["Python", "LangChain", "FastAPI", "Qdrant"],
     docsUrl: "https://ai.google.dev"
   },
   {
@@ -678,17 +1033,19 @@ export const ELEMENTS = [
     period: 6,
     year: 2023,
     creator: "Anthropic",
-    latency: "200K token window / High precision",
-    tagline: "Next-generation AI assistant built with Constitutional AI safety.",
-    description: "Leading foundation models known for superior coding capability, long-form synthesis, and nuanced adherence to complex instructions.",
+    latency: "200K ctx / High precision",
+    difficulty: "Beginner",
+    pipPackage: "anthropic>=0.25.0",
+    tagline: "Frontier AI assistant engineered with Constitutional AI safety.",
+    description: "Renowned for nuanced instruction following, complex software engineering, long-form analytical synthesis, and strong safety alignment.",
     whenToUse: [
-      "Complex codebase refactoring, analytical writing, and nuanced system prompts."
+      "Complex code generation, architectural reviews, and nuanced prompt pipelines."
     ],
     whenNotToUse: [
-      "Local self-hosted server without cloud internet access."
+      "Offline self-hosted deployments without external API access."
     ],
-    codeSnippet: `import anthropic\nclient = anthropic.Anthropic()\nmsg = client.messages.create(model="claude-3-5-sonnet-20241022", max_tokens=1000, messages=[{"role":"user","content":"Hi"}])`,
-    synergies: ["Python", "FastAPI"],
+    codeSnippet: `import anthropic\nclient = anthropic.Anthropic()\nmsg = client.messages.create(model="claude-3-5-sonnet-latest", max_tokens=500, messages=[{"role":"user","content":"Review SQL"}])`,
+    synergies: ["Python", "FastAPI", "Guardrails AI"],
     docsUrl: "https://www.anthropic.com"
   },
   {
@@ -700,37 +1057,41 @@ export const ELEMENTS = [
     period: 6,
     year: 2024,
     creator: "OpenAI",
-    latency: "Omni real-time speech/vision",
-    tagline: "Omni multimodal model integrating voice, vision, and text.",
-    description: "Pioneering frontier LLM family providing advanced reasoning, JSON structured outputs, vision analysis, and real-time audio interaction.",
+    latency: "Omni real-time voice/vision",
+    difficulty: "Beginner",
+    pipPackage: "openai>=1.20.0",
+    tagline: "Omni multimodal foundation model integrating speech, vision, and text.",
+    description: "Widely adopted frontier model family offering structured JSON outputs, function calling, vision reasoning, and real-time voice APIs.",
     whenToUse: [
-      "General conversational agents, function calling, and structured JSON parsing."
+      "Conversational copilots, structured JSON extraction, and multimodal assistants."
     ],
     whenNotToUse: [
-      "Strict data sovereignty rules forbidding US cloud API transmissions."
+      "Strict on-premise data sovereignty policies prohibiting third-party APIs."
     ],
-    codeSnippet: `from openai import OpenAI\nclient = OpenAI()\nres = client.chat.completions.create(model="gpt-4o", messages=[{"role":"user","content":"Hello"}])`,
-    synergies: ["LangChain", "LlamaIndex"],
+    codeSnippet: `from openai import OpenAI\nclient = OpenAI()\nres = client.chat.completions.create(model="gpt-4o", messages=[{"role":"user","content":"Summarize KPIs"}])`,
+    synergies: ["LangChain", "LlamaIndex", "Pinecone"],
     docsUrl: "https://openai.com"
   },
   {
     atomicNumber: 60,
-    symbol: "Lm",
+    symbol: "L3",
     name: "Llama 3",
     category: "llm-genai",
     group: 6,
     period: 6,
     year: 2024,
     creator: "Meta AI",
-    latency: "Open weights local inference",
-    tagline: "The state of the art open weights large language model family.",
-    description: "The gold standard open weights model family (8B, 70B, 405B parameters), enabling self-hosted private LLMs for enterprise deployment.",
+    latency: "Open-weights GPU/local",
+    difficulty: "Intermediate",
+    pipPackage: "transformers>=4.40.0",
+    tagline: "State-of-the-art open-weights large language model family.",
+    description: "Flagship open-weights models (8B, 70B, 405B) enabling full private fine-tuning, LoRA adaptation, and self-hosted enterprise inference.",
     whenToUse: [
-      "Private on-premise deployments, fine-tuning on proprietary company data.",
-      "Zero-cost token self-hosting on dedicated GPU servers."
+      "Private on-premise deployments and domain fine-tuning on proprietary data.",
+      "Predictable fixed-cost self-hosting on dedicated GPU servers."
     ],
     whenNotToUse: [
-      "Projects without dedicated GPU compute infrastructure (A100/H100/L40)."
+      "Teams without GPU compute infrastructure (for 70B+ parameter tiers)."
     ],
     codeSnippet: `from transformers import pipeline\npipe = pipeline("text-generation", model="meta-llama/Meta-Llama-3-8B-Instruct")`,
     synergies: ["vLLM", "Ollama", "HuggingFace"],
@@ -745,18 +1106,19 @@ export const ELEMENTS = [
     period: 6,
     year: 2023,
     creator: "Mistral AI",
-    latency: "Mixture-of-Experts high efficiency",
-    tagline: "Frontier AI in your hands: open, portable, and efficient.",
-    description: "Pioneers of sparse Mixture-of-Experts (MoE) architectures, delivering exceptional reasoning density per active parameter.",
+    latency: "Sparse MoE high efficiency",
+    difficulty: "Intermediate",
+    pipPackage: "mistralai>=0.4.0",
+    tagline: "Open, portable, and compute-efficient frontier AI models.",
+    description: "Pioneers of sparse Mixture-of-Experts (Mixtral) and compact reasoning models delivering high quality per active parameter.",
     whenToUse: [
-      "High performance inference with minimal memory footprint (Mixtral 8x7B/8x22B).",
-      "European data sovereignty compliance."
+      "Low-latency, memory-efficient open-weights deployment and European compliance."
     ],
     whenNotToUse: [
-      "Legacy compute architectures lacking modern bfloat16 support."
+      "Legacy hardware lacking modern quantization or bfloat16 support."
     ],
-    codeSnippet: `from mistralai.client import MistralClient\nclient = MistralClient()\nchat = client.chat(model="mistral-large-latest", messages=[{"role":"user","content":"Query"}])`,
-    synergies: ["Ollama", "vLLM"],
+    codeSnippet: `from mistralai import Mistral\nclient = Mistral()\nres = client.chat.complete(model="mistral-large-latest", messages=[{"role":"user","content":"Analyze"}])`,
+    synergies: ["Ollama", "vLLM", "HuggingFace"],
     docsUrl: "https://mistral.ai"
   },
   {
@@ -768,18 +1130,20 @@ export const ELEMENTS = [
     period: 6,
     year: 2016,
     creator: "Clément Delangue / Julien Chaumond",
-    latency: "Open ecosystem hub",
-    tagline: "The AI community building the future of open source AI.",
-    description: "The GitHub of machine learning. Central repository for hundreds of thousands of open-source models, datasets, tokenizers, and libraries.",
+    latency: "Open AI Ecosystem Hub",
+    difficulty: "Beginner",
+    pipPackage: "transformers>=4.40.0",
+    tagline: "The GitHub of Machine Learning — models, datasets, and tokenizers.",
+    description: "Central hub hosting hundreds of thousands of open-source models, Datasets, PEFT/LoRA adapters, and the Transformers library.",
     whenToUse: [
-      "Downloading pre-trained checkpoints, tokenizers, and datasets.",
-      "Sharing reproducible model weights across the global scientific community."
+      "Loading pre-trained weights, tokenizers, embeddings, and benchmark datasets.",
+      "Fine-tuning open models with PEFT/LoRA and sharing reproducible artifacts."
     ],
     whenNotToUse: [
-      "Replacing custom internal cloud deployment orchestrators."
+      "Replacing custom enterprise cloud Kubernetes orchestrators."
     ],
-    codeSnippet: `from transformers import AutoModelForCausalLM, AutoTokenizer\ntokenizer = AutoTokenizer.from_pretrained("bert-base-uncased")`,
-    synergies: ["PyTorch", "FastAPI", "vLLM"],
+    codeSnippet: `from transformers import AutoModel, AutoTokenizer\ntok = AutoTokenizer.from_pretrained("BAAI/bge-small-en-v1.5")`,
+    synergies: ["PyTorch", "Llama 3", "vLLM"],
     docsUrl: "https://huggingface.co"
   },
   {
@@ -791,40 +1155,44 @@ export const ELEMENTS = [
     period: 6,
     year: 2022,
     creator: "Harrison Chase",
-    latency: "Chained prompt workflow",
-    tagline: "Framework for developing applications powered by language models.",
-    description: "Provides abstractions to chain LLMs with external APIs, document loaders, vector stores, and autonomous memory systems.",
+    latency: "Composable LCEL graphs",
+    difficulty: "Intermediate",
+    pipPackage: "langchain>=0.2.0",
+    tagline: "Framework for composing context-aware, reasoning LLM applications.",
+    description: "Provides modular abstractions (LCEL, LangGraph) to chain LLMs with external tools, memory, vector stores, and stateful agent loops.",
     whenToUse: [
-      "Composing complex RAG systems and multi-step tool-using agents.",
-      "Standardizing prompt templates and output parsers."
+      "Building stateful multi-step agent graphs and tool-calling workflows.",
+      "Swapping LLM providers cleanly behind unified interfaces."
     ],
     whenNotToUse: [
-      "Simple, single-turn LLM completions where the raw SDK is more direct."
+      "Simple single-prompt API calls where the native SDK is cleaner and lighter."
     ],
-    codeSnippet: `from langchain_core.prompts import PromptTemplate\nprompt = PromptTemplate.from_template("Explain {topic} in one line.")`,
-    synergies: ["ChromaDB", "Pinecone", "FastAPI"],
+    codeSnippet: `from langchain_core.prompts import ChatPromptTemplate\nprompt = ChatPromptTemplate.from_template("Explain {concept} concisely.")`,
+    synergies: ["ChromaDB", "Pinecone", "Gemini", "FastAPI"],
     docsUrl: "https://www.langchain.com"
   },
   {
     atomicNumber: 64,
-    symbol: "Li",
+    symbol: "Lx",
     name: "LlamaIndex",
     category: "llm-genai",
     group: 10,
     period: 6,
     year: 2022,
     creator: "Jerry Liu",
-    latency: "Data retrieval framework",
-    tagline: "The data framework for your LLM application.",
-    description: "Specialized orchestration framework designed specifically for connecting custom enterprise data to large language models (Advanced RAG).",
+    latency: "Structured RAG indexing",
+    difficulty: "Intermediate",
+    pipPackage: "llama-index>=0.10.0",
+    tagline: "The data framework connecting private enterprise data to LLMs.",
+    description: "Purpose-built for Advanced RAG: hierarchical document parsing, hybrid retrieval, reranking, and query engines over PDFs, SQL, and APIs.",
     whenToUse: [
-      "Complex document chunking, indexing, and multi-document query synthesis.",
-      "Enterprise knowledge graphs and retrieval engines."
+      "Complex document ingestion, semantic chunking, and multi-document RAG.",
+      "Enterprise knowledge bases combining SQL + Vector retrieval."
     ],
     whenNotToUse: [
-      "Autonomous game-playing agent simulation."
+      "Classical tabular churn classification without unstructured text."
     ],
-    codeSnippet: `from llama_index.core import VectorStoreIndex, SimpleDirectoryReader\ndocs = SimpleDirectoryReader("data").load_data()\nindex = VectorStoreIndex.from_documents(docs)`,
+    codeSnippet: `from llama_index.core import VectorStoreIndex, SimpleDirectoryReader\ndocs = SimpleDirectoryReader("docs").load_data()\nindex = VectorStoreIndex.from_documents(docs)`,
     synergies: ["Qdrant", "ChromaDB", "Gemini"],
     docsUrl: "https://www.llamaindex.ai"
   },
@@ -837,18 +1205,20 @@ export const ELEMENTS = [
     period: 6,
     year: 2023,
     creator: "UC Berkeley / Woosuk Kwon",
-    latency: "PagedAttention high-throughput",
-    tagline: "High-throughput and memory-efficient inference and serving engine for LLMs.",
-    description: "Revolutionized LLM serving with PagedAttention, managing KV cache memory like virtual memory in operating systems, boosting throughput by 2-4x.",
+    latency: "PagedAttention 2-4x throughput",
+    difficulty: "Advanced",
+    pipPackage: "vllm>=0.4.0",
+    tagline: "High-throughput, memory-efficient inference engine for production LLMs.",
+    description: "Pioneered PagedAttention to eliminate KV-cache VRAM fragmentation, enabling continuous batching and OpenAI-compatible GPU serving.",
     whenToUse: [
-      "Serving high-concurrency production LLMs (Llama, Mistral, Qwen) on GPU clusters.",
-      "Minimizing GPU VRAM fragmentation during long context generation."
+      "Serving high-concurrency open-weights LLMs (Llama 3, Mistral) on GPU clusters.",
+      "Maximizing tokens/sec per dollar of GPU compute."
     ],
     whenNotToUse: [
-      "Single-user local Mac laptop without CUDA."
+      "Single-user local CPU-only laptops (use Ollama)."
     ],
-    codeSnippet: `from vllm import LLM, SamplingParams\nllm = LLM(model="meta-llama/Meta-Llama-3-8B")\noutputs = llm.generate(["Hello"], SamplingParams(temperature=0.7))`,
-    synergies: ["Docker", "Kubernetes", "PyTorch"],
+    codeSnippet: `from vllm import LLM, SamplingParams\nllm = LLM(model="meta-llama/Meta-Llama-3-8B-Instruct")\nouts = llm.generate(["Explain MLOps"], SamplingParams(temperature=0.3))`,
+    synergies: ["Docker", "Kubernetes", "PyTorch", "Ray"],
     docsUrl: "https://docs.vllm.ai"
   },
   {
@@ -860,18 +1230,20 @@ export const ELEMENTS = [
     period: 6,
     year: 2023,
     creator: "Jeffrey Morgan",
-    latency: "Local quantified GGUF run",
-    tagline: "Get up and running with large language models locally.",
-    description: "Packaged local LLM runtime that runs quantized models (Llama 3, Mistral, Gemma) on laptops and workstations with a single CLI command.",
+    latency: "Local quantized GGUF",
+    difficulty: "Beginner",
+    pipPackage: "ollama>=0.2.0",
+    tagline: "Run open-weights Large Language Models locally with one command.",
+    description: "Packages llama.cpp with a Docker-like developer experience to run quantized Llama 3, Gemma, and Mistral models offline on laptops.",
     whenToUse: [
-      "Local offline LLM development and testing without incurring API costs.",
-      "Private privacy-sensitive workflows."
+      "Zero-cost offline LLM prototyping, student labs, and private local assistants.",
+      "Testing RAG pipelines without paying cloud token fees."
     ],
     whenNotToUse: [
-      "Enterprise cloud deployments serving 10,000 requests/second (use vLLM)."
+      "Serving thousands of concurrent enterprise API users (use vLLM)."
     ],
-    codeSnippet: `# Terminal command:\n# ollama run llama3\nimport requests\nres = requests.post("http://localhost:11434/api/generate", json={"model":"llama3","prompt":"Hi"})`,
-    synergies: ["Docker", "Python", "LangChain"],
+    codeSnippet: `# Terminal: ollama run llama3\nimport ollama\nres = ollama.chat(model='llama3', messages=[{'role':'user','content':'Hi'}])`,
+    synergies: ["Llama 3", "ChromaDB", "Streamlit"],
     docsUrl: "https://ollama.com"
   },
 
@@ -888,22 +1260,24 @@ export const ELEMENTS = [
     year: 2018,
     creator: "Sebastián Ramírez",
     latency: "Sub-10ms async ASGI",
-    tagline: "Modern, fast (high-performance), web framework for building APIs with Python.",
-    description: "The industry standard for serving machine learning models as production REST APIs, featuring Pydantic validation and automatic OpenAPI docs.",
+    difficulty: "Beginner",
+    pipPackage: "fastapi>=0.110.0",
+    tagline: "High-performance Python web framework for ML model serving.",
+    description: "The industry standard for wrapping ML models into production REST APIs with Pydantic v2 type validation and auto-generated Swagger docs.",
     whenToUse: [
-      "Exposing trained Scikit-Learn, PyTorch, or LLM pipelines as high-performance microservices.",
-      "Validating input schemas automatically with Pydantic v2."
+      "Exposing Scikit-Learn, XGBoost, PyTorch, or RAG pipelines as REST microservices.",
+      "Enforcing strict request/response data contracts automatically."
     ],
     whenNotToUse: [
-      "Complex server-rendered full-stack web UIs (use Django or Next.js)."
+      "Server-rendered content websites or monolithic CMS apps."
     ],
-    codeSnippet: `from fastapi import FastAPI\napp = FastAPI()\n@app.post("/predict")\ndef predict(data: dict): return {"churn": 0.12}`,
-    synergies: ["Pydantic", "Docker", "Uvicorn"],
+    codeSnippet: `from fastapi import FastAPI\napp = FastAPI()\n@app.post("/predict")\ndef predict(payload: dict): return {"churn_prob": 0.14}`,
+    synergies: ["Docker", "Scikit-Learn", "Kubernetes"],
     docsUrl: "https://fastapi.tiangolo.com"
   },
   {
     atomicNumber: 90,
-    symbol: "Dk",
+    symbol: "Dc",
     name: "Docker",
     category: "mlops-infra",
     group: 4,
@@ -911,17 +1285,19 @@ export const ELEMENTS = [
     year: 2013,
     creator: "Solomon Hykes",
     latency: "Isolated Linux container",
-    tagline: "Accelerate how you build, share, and run modern applications.",
-    description: "Packages code, CUDA drivers, Python runtimes, and dependencies into portable, isolated containers, eliminating 'it worked on my machine'.",
+    difficulty: "Beginner",
+    pipPackage: "# docker-engine",
+    tagline: "Package ML code, CUDA, and dependencies into portable containers.",
+    description: "Eliminates 'it worked on my machine' by bundling Python runtimes, OS libraries, and model artifacts into immutable, reproducible images.",
     whenToUse: [
-      "Packaging ML models and APIs for reproducible deployment across cloud environments.",
-      "Running multi-service dev stacks with Docker Compose."
+      "Deploying reproducible ML microservices to any cloud or on-prem server.",
+      "Standardizing team dev environments via DevContainers and Compose."
     ],
     whenNotToUse: [
-      "Lightweight interactive exploration that doesn't leave a local laptop."
+      "Quick one-off exploratory data plots that never leave a laptop."
     ],
     codeSnippet: `FROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCMD ["uvicorn", "src.app:app", "--host", "0.0.0.0"]`,
-    synergies: ["Kubernetes", "FastAPI"],
+    synergies: ["Kubernetes", "FastAPI", "MLflow"],
     docsUrl: "https://www.docker.com"
   },
   {
@@ -933,18 +1309,20 @@ export const ELEMENTS = [
     period: 7,
     year: 2014,
     creator: "Google / CNCF",
-    latency: "Auto-scaling distributed orchestrator",
-    tagline: "Automated container deployment, scaling, and management.",
-    description: "The container orchestration standard powering enterprise cloud ML: auto-scaling GPU inference pods, zero-downtime rolling updates, and self-healing.",
+    latency: "Auto-scaling cluster orchestrator",
+    difficulty: "Advanced",
+    pipPackage: "# kubectl / helm",
+    tagline: "Automated container deployment, GPU scheduling, and auto-scaling.",
+    description: "The enterprise orchestration backbone powering self-healing inference pods, rolling zero-downtime model updates, and multi-GPU training.",
     whenToUse: [
-      "Orchestrating hundreds of microservice replicas with auto-scaling.",
-      "Enterprise production workloads across AWS, GCP, or Azure."
+      "Scaling dozens of ML microservices with horizontal pod auto-scaling (HPA).",
+      "Enterprise multi-cloud GPU orchestration across GCP, AWS, and Azure."
     ],
     whenNotToUse: [
-      "Small personal hobby apps running on a single small VPS."
+      "Solo side projects or MVPs running cleanly on a single container host."
     ],
-    codeSnippet: `apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: churn-model-api\nspec:\n  replicas: 3`,
-    synergies: ["Docker", "Kubeflow", "Triton"],
+    codeSnippet: `apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: churn-api\nspec:\n  replicas: 3`,
+    synergies: ["Docker", "Kubeflow", "vLLM", "Triton Server"],
     docsUrl: "https://kubernetes.io"
   },
   {
@@ -956,18 +1334,20 @@ export const ELEMENTS = [
     period: 7,
     year: 2018,
     creator: "Databricks / Matei Zaharia",
-    latency: "Artifact metadata registry",
-    tagline: "An open source platform for the machine learning lifecycle.",
-    description: "Standard for experiment tracking, model registry, artifact versioning, and deployment packaging across teams.",
+    latency: "Experiment & Model Registry",
+    difficulty: "Beginner",
+    pipPackage: "mlflow>=2.12.0",
+    tagline: "Open-source platform for the end-to-end machine learning lifecycle.",
+    description: "Tracks parameters, metrics, and artifacts across training runs, and governs model versions through Staging, Production, and Archival.",
     whenToUse: [
-      "Logging hyperparameters, metrics, and ROC curves across model runs.",
-      "Managing model lifecycle stages (Staging -> Production -> Retired)."
+      "Comparing hundreds of model experiments and maintaining an auditable Model Registry.",
+      "Packaging standardized ML models with reproducible conda/pip environments."
     ],
     whenNotToUse: [
-      "Real-time data stream processing."
+      "Real-time event streaming (use Kafka)."
     ],
-    codeSnippet: `import mlflow\nwith mlflow.start_run():\n    mlflow.log_param("lr", 0.05)\n    mlflow.log_metric("roc_auc", 0.89)\n    mlflow.sklearn.log_model(model, "churn_model")`,
-    synergies: ["Scikit-Learn", "FastAPI", "Docker"],
+    codeSnippet: `import mlflow\nwith mlflow.start_run():\n    mlflow.log_param("max_depth", 4)\n    mlflow.log_metric("pr_auc", 0.86)\n    mlflow.sklearn.log_model(model, "churn_clf")`,
+    synergies: ["Scikit-Learn", "XGBoost", "FastAPI", "Docker"],
     docsUrl: "https://mlflow.org"
   },
   {
@@ -979,16 +1359,18 @@ export const ELEMENTS = [
     period: 7,
     year: 2017,
     creator: "Google / CNCF",
-    latency: "Kubernetes-native pipeline DAG",
-    tagline: "The Machine Learning Toolkit for Kubernetes.",
-    description: "Dedicated platform for making deployments of machine learning workflows on Kubernetes simple, portable, and scalable.",
+    latency: "K8s-native ML pipeline DAG",
+    difficulty: "Advanced",
+    pipPackage: "kfp>=2.7.0",
+    tagline: "The Machine Learning Toolkit built natively for Kubernetes.",
+    description: "Provides containerized ML pipelines (KFP), KServe serverless inference, and Katib hyperparameter tuning directly inside Kubernetes.",
     whenToUse: [
-      "Building reproducible multi-step pipeline DAGs on top of Kubernetes clusters."
+      "Large MLOps platform teams standardizing all training & serving on Kubernetes."
     ],
     whenNotToUse: [
-      "Small teams without dedicated DevOps/K8s infrastructure engineers."
+      "Small data science teams without dedicated Kubernetes platform engineers."
     ],
-    codeSnippet: `@dsl.pipeline(name="churn-training-pipeline")\ndef pipeline():\n    train_step = train_op()`,
+    codeSnippet: `from kfp import dsl\n@dsl.pipeline(name="churn-retrain")\ndef pipeline():\n    train_task = train_component()`,
     synergies: ["Kubernetes", "Docker", "MLflow"],
     docsUrl: "https://www.kubeflow.org"
   },
@@ -1001,18 +1383,20 @@ export const ELEMENTS = [
     period: 7,
     year: 2017,
     creator: "Lukas Biewald",
-    latency: "Live streaming metric dashboard",
-    tagline: "The AI developer platform to build models faster.",
-    description: "Industry-favorite platform for deep learning experiment tracking, hyperparameter sweeps, model evaluation, and dataset versioning.",
+    latency: "Live telemetry & sweeps",
+    difficulty: "Beginner",
+    pipPackage: "wandb>=0.16.0",
+    tagline: "Developer-first AI platform for deep learning tracking & LLM evals.",
+    description: "Industry favorite for visualizing live loss curves, GPU utilization, hyperparameter sweeps, dataset lineage, and LLM trace evaluation (Weave).",
     whenToUse: [
-      "Live monitoring of loss curves during PyTorch and LLM training runs.",
-      "Collaborative research teams comparing visual artifact dashboards."
+      "Monitoring deep learning and LLM fine-tuning runs across collaborative teams.",
+      "Logging rich media artifacts (confusion matrices, audio, images, traces)."
     ],
     whenNotToUse: [
-      "Strict zero-network air-gapped systems without an on-prem license."
+      "Strict zero-network air-gapped environments without an on-prem server."
     ],
-    codeSnippet: `import wandb\nwandb.init(project="churn-ltv")\nwandb.log({"accuracy": 0.92, "loss": 0.21})`,
-    synergies: ["PyTorch", "HuggingFace"],
+    codeSnippet: `import wandb\nwandb.init(project="churn-ltv")\nwandb.log({"pr_auc": 0.88, "brier_score": 0.09})`,
+    synergies: ["PyTorch", "Lightning", "HuggingFace"],
     docsUrl: "https://wandb.ai"
   },
   {
@@ -1024,18 +1408,20 @@ export const ELEMENTS = [
     period: 7,
     year: 2017,
     creator: "Iterative.ai",
-    latency: "Git-based pointer versioning",
-    tagline: "Data Version Control for Machine Learning Projects.",
-    description: "Git for Data. Versions huge datasets and model binary weights alongside code commits using S3, GCS, or Azure blob pointers.",
+    latency: "Git-native data versioning",
+    difficulty: "Intermediate",
+    pipPackage: "dvc>=3.48.0",
+    tagline: "Git for Data — version large datasets and model weights cleanly.",
+    description: "Stores lightweight `.dvc` pointer files in Git while pushing gigabyte datasets and model binaries to S3, GCS, or Azure Blob Storage.",
     whenToUse: [
-      "Versioning gigabyte/terabyte datasets and ML weights without bloating Git repositories.",
-      "Reproducing exact dataset snapshots used to train historic models."
+      "Guaranteeing bit-for-bit reproducibility of datasets tied to specific Git commits.",
+      "Defining reproducible lightweight ML DAG pipelines (`dvc.yaml`)."
     ],
     whenNotToUse: [
-      "Small CSV files under 10MB that Git can easily manage."
+      "Small datasets under 10MB that fit comfortably in standard Git."
     ],
-    codeSnippet: `# Terminal command:\n# dvc add data/raw/telemetry.csv\n# git add data/raw/telemetry.csv.dvc .gitignore`,
-    synergies: ["Git", "MLflow"],
+    codeSnippet: `# Terminal:\n# dvc add data/raw/subscriptions.csv\n# git add data/raw/subscriptions.csv.dvc .gitignore`,
+    synergies: ["MLflow", "Scikit-Learn", "Docker"],
     docsUrl: "https://dvc.org"
   },
   {
@@ -1047,18 +1433,20 @@ export const ELEMENTS = [
     period: 7,
     year: 2017,
     creator: "Anyscale / UC Berkeley",
-    latency: "Distributed task/actor execution",
-    tagline: "An open-source unified compute framework that makes it easy to scale AI workloads.",
-    description: "Powers distributed machine learning compute: Ray Train (distributed PyTorch), Ray Tune (distributed HPO), and Ray Serve (scalable model serving).",
+    latency: "Distributed actor compute",
+    difficulty: "Advanced",
+    pipPackage: "ray[default]>=2.10.0",
+    tagline: "Unified distributed compute framework for scaling Python & AI.",
+    description: "Powers distributed ML at massive scale via Ray Data, Ray Train (multi-GPU PyTorch), Ray Tune, and Ray Serve for multi-model inference.",
     whenToUse: [
-      "Scaling Python workloads across clusters of multi-GPU machines seamlessly.",
-      "High-throughput multi-model inference routing."
+      "Scaling Python ML workloads seamlessly from a laptop to a 100-node GPU cluster.",
+      "Composing complex multi-model inference graphs with fractional GPU sharing."
     ],
     whenNotToUse: [
-      "Simple single-machine Python scripts where multiprocessing suffices."
+      "Simple single-node scripts where standard multiprocessing is enough."
     ],
-    codeSnippet: `import ray\nray.init()\n@ray.remote\ndef parallel_train(split): return train(split)`,
-    synergies: ["PyTorch", "vLLM", "FastAPI"],
+    codeSnippet: `import ray\nray.init()\n@ray.remote\ndef train_fold(fold_id): return run_cv(fold_id)`,
+    synergies: ["PyTorch", "vLLM", "FastAPI", "Kubernetes"],
     docsUrl: "https://www.ray.io"
   },
   {
@@ -1070,18 +1458,20 @@ export const ELEMENTS = [
     period: 7,
     year: 2018,
     creator: "Adrien Treuille",
-    latency: "Reactive Python web dashboard",
-    tagline: "A faster way to build and share data apps.",
-    description: "Turns data scripts into shareable web applications in minutes, completely written in Python without requiring HTML, CSS, or JavaScript.",
+    latency: "Reactive Python web UI",
+    difficulty: "Beginner",
+    pipPackage: "streamlit>=1.33.0",
+    tagline: "Turn Python ML scripts into interactive web apps in minutes.",
+    description: "Enables data scientists to build interactive dashboards, model demos, and executive prototypes in pure Python without HTML/JS.",
     whenToUse: [
-      "Building internal demo dashboards, ML proofs-of-concept, and executive prototypes.",
-      "Interactive data exploration for non-technical stakeholders."
+      "Internal ML demos, interactive threshold sliders, and rapid stakeholder PoCs.",
+      "Showcasing student portfolio projects live in the browser."
     ],
     whenNotToUse: [
-      "High-concurrency customer-facing production SaaS frontends."
+      "High-concurrency consumer-facing SaaS frontends requiring custom UX."
     ],
-    codeSnippet: `import streamlit as st\nst.title("Customer Churn Scoring")\nprob = st.slider("Select threshold", 0.0, 1.0, 0.35)\nst.write(f"Active threshold: {prob}")`,
-    synergies: ["Pandas", "Scikit-Learn"],
+    codeSnippet: `import streamlit as st\nst.title("Churn Profit Simulator")\nt = st.slider("Decision Threshold", 0.05, 0.95, 0.35)\nst.metric("Expected Net Profit", f"\${calc_profit(t):,.0f}")`,
+    synergies: ["Pandas", "Scikit-Learn", "Ollama"],
     docsUrl: "https://streamlit.io"
   },
   {
@@ -1094,16 +1484,18 @@ export const ELEMENTS = [
     year: 2018,
     creator: "NVIDIA",
     latency: "Microsecond dynamic batching",
-    tagline: "NVIDIA Triton Inference Server for multi-framework high-scale serving.",
-    description: "Open-source inference serving software that streamlines AI inferencing across multiple frameworks (TensorRT, PyTorch, ONNX) with dynamic batching.",
+    difficulty: "Advanced",
+    pipPackage: "# nvcr.io/nvidia/tritonserver",
+    tagline: "Multi-framework enterprise inference server with dynamic batching.",
+    description: "Serves TensorRT, PyTorch, ONNX, and LightGBM (FIL) models concurrently on GPUs/CPUs with automatic dynamic batching and model ensembles.",
     whenToUse: [
-      "Enterprise production inference serving thousands of concurrent requests across GPU clusters.",
-      "Ensemble pipelines chaining preprocessing with multiple neural models."
+      "Ultra-high-QPS GPU inference serving thousands of concurrent requests.",
+      "Maximizing GPU utilization via server-side dynamic request batching."
     ],
     whenNotToUse: [
-      "Lightweight CPU-only hobby microservices (FastAPI is much simpler)."
+      "Simple low-traffic CPU microservices (FastAPI is far easier to maintain)."
     ],
-    codeSnippet: `# Configured via config.pbtxt\n# Handles dynamic batching and GPU memory pinning natively.`,
+    codeSnippet: `# Model repository config.pbtxt\nname: "churn_ensemble"\nplatform: "onnxruntime_onnx"\ndynamic_batching { max_queue_delay_microseconds: 100 }`,
     synergies: ["TensorRT", "ONNX", "Kubernetes"],
     docsUrl: "https://developer.nvidia.com/triton-inference-server"
   }

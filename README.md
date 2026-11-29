@@ -1,82 +1,77 @@
+<div align="center">
+
 # The Periodic Table of Machine Learning & MLOps
 
-An interactive, visual encyclopedia mapping the modern artificial intelligence, data engineering, and MLOps landscape into Mendeleev's periodic system.
+![Periodic Table of ML Preview](assets/periodic_table_preview.svg)
 
-[![Deploy to GitHub Pages](https://github.com/karidasd/periodic-table-of-ml/actions/workflows/deploy.yml/badge.svg)](https://github.com/karidasd/periodic-table-of-ml/actions/workflows/deploy.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20App-GitHub%20Pages-00d084?style=for-the-badge&logo=github)](https://karidasd.github.io/periodic-table-of-ml/)
+[![Deploy Status](https://github.com/karidasd/periodic-table-of-ml/actions/workflows/deploy.yml/badge.svg)](https://github.com/karidasd/periodic-table-of-ml/actions/workflows/deploy.yml)
+[![Elements](https://img.shields.io/badge/Elements-59%20Curated%20Tools-38bdf8.svg)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![GitHub Pages](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-00d084.svg)](https://karidasd.github.io/periodic-table-of-ml/)
+
+**An interactive, production-oriented visual encyclopedia of the modern AI, Data Engineering, and MLOps stack structured as Mendeleev's Periodic System.**
+
+</div>
 
 ---
 
-## 🔬 Periodic Structure & Element Groups
+## 🚀 Interactive Features That Make It Stand Out
 
-The table organizes 50+ foundational tools into 8 functional elemental categories:
+1. **🧪 Production Architecture Molecules (One-Click Blueprints):**
+   Just as chemical elements form molecules, ML tools combine into battle-tested architectures. Click any blueprint to illuminate its exact elements on the Periodic Table and copy its `requirements.txt`:
+   - `Py·Db·Sk·Lg·Sh·Fa·Dc` — **Production Tabular ML Stack** (Churn, Fraud, Forecasting)
+   - `Py·Gm·Lx·Qd·Fa·Dc·K8` — **Enterprise Multimodal RAG**
+   - `Py·Ol·L3·Ch·Lc·St` — **Air-Gapped Local AI Lab**
+   - `Py·Pt·Hf·Wb·Ry·Vl·K8` — **Distributed Deep Learning & LLM Serving**
+   - `Py·Pl·Xg·Ev·Gx·Fl·Mf` — **Auditable & Drift-Proof MLOps**
+2. **🛠️ Custom Stack Builder:** Toggle Stack Builder mode, click any elements on the table to synthesize your own custom molecular formula, and export a ready-to-use `requirements.txt` in one click.
+3. **⚖️ Side-by-Side Comparison Lab:** Compare any two frameworks directly (e.g., *DuckDB vs Polars*, *XGBoost vs LightGBM*, *Gemini vs Claude*, *Qdrant vs pgvector*) across latency profiles, trade-offs, and code snippets.
+4. **💻 Deep-Dive Cheat Sheets & Clickable Synergies:** Every element includes optimal use cases, anti-patterns, difficulty level, copyable production code, and clickable synergy links to jump across complementary tools.
+5. **🎓 Student Flashcard Quiz Mode:** Interactive study mode with live score and streak tracking (`🔥`).
+6. **⌨️ Power-User Shortcuts:** Press `⌘K` / `Ctrl+K` or `/` for instant search across symbols, names, and categories; `Esc` to close modals.
 
-| Group / Series | Chemical Analog | Technologies |
+---
+
+## 🔬 Periodic Structure & Element Groups (59 Unique Elements)
+
+| Group / Series | Chemical Analog | Elements |
 |---|---|---|
-| **Data Foundation & Storage** | Alkali Metals (Group 1) | Python (`Py`), Pandas (`Pd`), DuckDB (`Dk`), Polars (`Pl`), PyArrow (`Pa`) |
-| **Classical ML & Ensembles** | Alkaline Earth (Group 2) | Scikit-Learn (`Sk`), XGBoost (`Xg`), LightGBM (`Lg`), CatBoost (`Cb`) |
-| **Feature Engineering & Math** | Catalytic Elements (Group 3-13) | NumPy (`Np`), SciPy (`Sc`), Optuna (`Op`) |
-| **Deep Learning & Compilers** | Transition Metals (Groups 4-7) | PyTorch (`Pt`), JAX (`Jx`), TensorFlow (`Tf`), Keras (`Ks`), ONNX (`On`), TensorRT (`Tr`) |
-| **Vector Databases & Search** | Magnetic Series (Groups 12-14) | ChromaDB (`Ch`), Pinecone (`Pn`), Qdrant (`Qd`), FAISS (`Fa`) |
-| **XAI, Governance & Safety** | Noble Gases (Group 18) | SHAP (`Sh`), LIME (`Lm`), Evidently AI (`Ev`), Fairlearn (`Fl`), Great Expectations (`Gx`) |
-| **LLMs & Generative AI** | Lanthanide Series | Gemini (`Gm`), Claude (`Cl`), GPT-4o (`Gp`), Llama 3 (`Lm`), Mistral (`Ms`), HuggingFace (`Hf`), LangChain (`Lc`), LlamaIndex (`Li`), vLLM (`Vl`), Ollama (`Ol`) |
-| **MLOps & Infrastructure** | Actinide Series | FastAPI (`Fa`), Docker (`Dk`), Kubernetes (`K8`), MLflow (`Mf`), Kubeflow (`Kf`), W&B (`Wb`), DVC (`Dv`), Ray (`Ry`), Streamlit (`St`), Triton (`Ts`) |
+| **Data Foundation & Storage** | Alkali Metals & Data Streams | Python (`Py`), Pandas (`Pd`), DuckDB (`Db`), Polars (`Pl`), PyArrow (`Pa`), dbt (`Dt`), Kafka (`Ka`), Apache Spark (`Sp`) |
+| **Classical ML & Ensembles** | Alkaline Earth | Scikit-Learn (`Sk`), XGBoost (`Xg`), LightGBM (`Lg`), CatBoost (`Cb`), Statsmodels (`Sm`) |
+| **Feature Engineering & Math** | Catalytic Elements | NumPy (`Np`), SciPy (`Sc`), Imbalanced-learn (`Im`), Optuna (`Op`) |
+| **Deep Learning & Compilers** | Transition Metals | PyTorch (`Pt`), JAX (`Jx`), TensorFlow (`Tf`), Keras (`Ks`), Lightning (`Lt`), OpenCV (`Cv`), ONNX (`On`), TensorRT (`Tr`) |
+| **Vector Databases & Search** | Magnetic Series | ChromaDB (`Ch`), Pinecone (`Pn`), Weaviate (`Wv`), Qdrant (`Qd`), Milvus (`Mv`), FAISS (`Fs`), pgvector (`Pg`) |
+| **XAI, Governance & Safety** | Noble Gases (Group 18) | SHAP (`Sh`), LIME (`Lm`), Evidently AI (`Ev`), Fairlearn (`Fl`), Great Expectations (`Gx`), Guardrails AI (`Gr`) |
+| **LLMs & Generative AI** | Lanthanide Series (57–66) | Gemini (`Gm`), Claude (`Cl`), GPT-4o (`Gp`), Llama 3 (`L3`), Mistral (`Ms`), HuggingFace (`Hf`), LangChain (`Lc`), LlamaIndex (`Lx`), vLLM (`Vl`), Ollama (`Ol`) |
+| **MLOps & Infrastructure** | Actinide Series (89–98) | FastAPI (`Fa`), Docker (`Dc`), Kubernetes (`K8`), MLflow (`Mf`), Kubeflow (`Kf`), Weights & Biases (`Wb`), DVC (`Dv`), Ray (`Ry`), Streamlit (`St`), Triton Server (`Ts`), Airflow (`Af`) |
 
 ---
 
-## ✨ Key Features
+## ⚡ Running Locally
 
-1. **Interactive 18-Column Grid:** Built with standard CSS Grid reflecting true periodic table coordinates.
-2. **Deep-Dive Drawer:** Clicking any element reveals:
-   - Chemical Symbol, Atomic Number, Release Year, Author/Org.
-   - Concise summary & "When to Use vs When NOT to Use" guidelines.
-   - Copyable production code recipes.
-   - Execution latency metrics (e.g. Zero-Copy Vectorized, Sub-10ms ASGI).
-   - Ecosystem synergies & official documentation links.
-3. **Real-time Filter & Search:** Filter by category chips or instant search by symbol, framework, or keywords.
-4. **Interactive Flashcard Quiz:** Built-in study mode challenging students to identify tools from architectural descriptions.
-5. **Zero-Build Architecture:** Runs natively in any browser with zero compilation dependencies, and deploys directly to GitHub Pages.
-
----
-
-## 🚀 Running Locally
-
-Because the project uses standard ECMAScript modules and Tailwind CDN, you can run it with any static server:
+Zero build step required — uses native ES Modules and Tailwind CSS:
 
 ```bash
-# Clone the repository
 git clone https://github.com/karidasd/periodic-table-of-ml.git
 cd periodic-table-of-ml
 
-# Start a local preview server with Python:
+# Run via Python
 python -m http.server 8080
 
-# Or with Node.js:
+# Or via Node.js
 npx serve .
 ```
-
-Open `http://localhost:8080` in your web browser.
-
----
-
-## 🌐 Deploying to GitHub Pages
-
-The repository includes a ready-to-use GitHub Actions workflow (`.github/workflows/deploy.yml`):
-1. In your GitHub repository settings, go to **Pages**.
-2. Under **Build and deployment > Source**, select **GitHub Actions**.
-3. Every push to the `main` branch automatically builds and publishes the live site at:  
-   `https://<your-username>.github.io/periodic-table-of-ml/`
+Visit `http://localhost:8080`.
 
 ---
 
-## 🤝 Companion Repository
+## 🤝 Companion Curriculum Repository
 
-Designed as an architectural companion to:  
-👉 **[applied-ds-ml-curriculum](https://github.com/karidasd/applied-ds-ml-curriculum)** — Production-grade Customer Churn & Lifetime Value Machine Learning curriculum.
+Explore the hands-on production case study implementing the `Py·Db·Sk·Lg·Sh·Fa·Dc` molecule end-to-end:  
+👉 **[applied-ds-ml-curriculum](https://github.com/karidasd/applied-ds-ml-curriculum)** — Customer Churn & Lifetime Value Prediction with DuckDB, SHAP, Data Drift, Docker & FastAPI.
 
 ---
 
 ## 📄 License
 
-Distributed under the MIT License. See [LICENSE](LICENSE) for more details.
+Distributed under the MIT License. See [LICENSE](LICENSE) for details.
